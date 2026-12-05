@@ -138,11 +138,11 @@ function renderCup() {
   const milked = steps.includes('Oat milk') || steps.includes('Whole milk');
   vessel.className = `vessel ${recipe?.type || 'empty'} ${game.cupSize?.toLowerCase() || 'regular'} ${baseReady ? 'has-liquid' : ''} ${milked ? 'milked' : ''} ${steps.includes('Ice') ? 'iced' : ''} ${game.failed ? 'failed' : ''}`;
   $('#vesselLabel').innerHTML = game.failed ? 'FAILED<br>DRINK' : recipe ? recipe.short.toUpperCase().replace(' ', '<br>') : 'MIDNIGHT<br>CAFÉ';
-  $('#drinkName').textContent = game.failed ? 'This drink is ruined.' : recipe ? `${game.cupSize || 'Unselected'} ${recipe.name}` : 'A clean cup, ready to go.';
+  $('#drinkName').textContent = game.failed ? 'This drink is ruined.' : recipe ? `${game.cupSize ? game.cupSize + ' ' : ''}${recipe.name}` : 'A clean cup, ready to go.';
   let stage = 'Ask the customer what they want.';
   if (recipe) stage = !selectedOrder().askedSize ? 'Ask the customer what size they want.' : !game.cupSize ? 'Choose a cup size before preparing the drink.' : !steps.length ? 'Empty cup. Start with the first ingredient below.' : steps.length === recipe.steps.length ? 'Ready to serve. Check the order, then hand it over.' : `Next: ${recipe.steps[steps.length] || 'check the recipe'}.`;
   if (game.station) stage = `${game.station.kind === 'Extract' ? 'Extracting the espresso' : 'Steeping the black tea'}… stop the marker in the green zone.`;
-  if (game.failed) stage = `Failed ${game.failed.toLowerCase()}. Throw away this cup and choose a fresh one.`;
+  if (game.failed) stage = `Failed ${game.failed === 'Steep' ? 'steeping' : 'extraction'}. Throw away this cup and choose a fresh one.`;
   $('#drinkStage').textContent = stage;
   $('#prepChips').innerHTML = steps.map(step => `<span class="prep-chip">${step}</span>`).join('');
   $('#clearBtn').disabled = !game.running || (!game.cupSize && !steps.length && !game.station && !game.failed);
@@ -154,7 +154,7 @@ function renderStation() {
   const next = recipe?.steps[game.prep.length];
   const kind = recipe?.type === 'tea' ? 'Steep' : 'Extract';
   $('#stationTitle').textContent = kind === 'Steep' ? 'Tea steeping station' : 'Espresso extraction station';
-  $('#stationHint').textContent = game.failed ? `Failed ${game.failed.toLowerCase()}. Throw away the cup.` : game.station ? 'Stop when the marker enters green.' : !recipe ? 'Ask the customer for their drink.' : !game.cupSize ? 'Choose the cup size first.' : next === kind ? 'Ready: press start, then stop in green.' : next === undefined ? 'Recipe ready. Serve the drink.' : `Next station step: ${kind.toLowerCase()} after the first ingredient.`;
+  $('#stationHint').textContent = game.failed ? `Failed ${game.failed === 'Steep' ? 'steeping' : 'extraction'}. Throw away the cup.` : game.station ? 'Stop when the marker enters green.' : !recipe ? 'Ask the customer for their drink.' : !game.cupSize ? 'Choose the cup size first.' : next === kind ? 'Ready: press start, then stop in green.' : next === undefined ? 'Recipe ready. Serve the drink.' : `Next station step: ${kind.toLowerCase()} after the first ingredient.`;
   $('#stationBtn').textContent = game.station ? `Stop ${kind.toLowerCase()}` : `Start ${kind === 'Steep' ? 'steeping' : 'extraction'}`;
   $('#stationBtn').disabled = !game.running || Boolean(game.failed) || (!game.station && (next !== kind || !game.cupSize));
   if (!game.station) $('#meterMarker').style.left = '0%';
