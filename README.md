@@ -1,6 +1,6 @@
 # Midnight Café
 
-A browser game about running a New York café on a rainy night. Make specific drinks, time the espresso extraction or tea steeping, and serve customers before they lose patience.
+A browser game about running a New York café on a rainy night. Talk to customers, make their drinks in the requested cup size, and earn the menu price for every correct order.
 
 **[Play the game](https://yolandajing.github.io/midnight-cafe/)**
 
@@ -8,13 +8,13 @@ A browser game about running a New York café on a rainy night. Make specific dr
 
 Open `index.html` in a browser. There is no install step and no account is needed.
 
-1. Open the café for a 100-second shift and select a customer's order.
-2. Follow the highlighted recipe steps. Add coffee beans or black tea first.
-3. Start extraction or steeping when the recipe calls for it, then stop the moving marker inside the green zone.
-4. Add the remaining ingredients in order and select **Serve drink**.
-5. Earn points for the drink, patience, consecutive orders, and well-timed preparation. Wrong drinks lose four points; a customer leaving costs a heart.
+1. Open the café for a 120-second shift. Choose a customer and ask what they would like, then ask what size they want.
+2. Choose a **Small**, **Regular**, or **Large** cup to match the request.
+3. Follow the highlighted recipe steps. Add coffee beans or black tea first.
+4. Start extraction or steeping when the recipe calls for it. Stop the moving marker inside the green zone. An early or late stop ruins the cup: select **Throw away cup**, choose a fresh size, and start over.
+5. Add the remaining ingredients in order and select **Serve drink**. The register earns the listed menu price. A customer leaving costs a heart.
 
-Keys `1`–`9` add ingredients, **Space** starts or stops the station, **Enter** serves, and **Backspace** clears the cup. Sound is optional. The best score is stored in this browser.
+Keys `1`–`9` add ingredients, **Space** starts or stops the station, **Enter** serves, and **Backspace** throws away the cup. Sound is optional. The best earnings total is stored in this browser.
 
 ## Drinks and design
 
@@ -22,6 +22,8 @@ Keys `1`–`9` add ingredients, **Space** starts or stops the station, **Enter**
 - Vanilla oat latte: coffee beans → extract → oat milk → vanilla syrup
 - Dark chocolate mocha: coffee beans → extract → dark cocoa → whole milk
 - Peach black iced tea: black tea → steep → peach syrup → ice → lemon
+
+The recipe book gives full steps and menu prices for all three sizes. The cup changes size when selected, including the espresso cup and its handle.
 
 The café scene and ingredient photography make the workbench easier to read. The cup shows its drink name and changes as ingredients are prepared. The original brown, pink, and green palette remains.
 

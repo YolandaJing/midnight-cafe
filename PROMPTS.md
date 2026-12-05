@@ -20,6 +20,12 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 **Result:** Rebuilt the café scene and ingredient choices with realistic imagery, named each drink and ingredient, updated the cup preview, and added timed espresso/tea preparation, patience tips, combos, and recipe steps. Published as GitHub commit `c428896` ("Make cafe realistic and add timed preparation"). A small readability correction followed in commit `cf67d8d` ("Clarify order cards and station guidance"); it is part of this same student prompt, not a new prompt round.
 
+## Failed drinks, customer dialogue, cup sizes, and earnings — prompt 3
+
+> 尾巴 when I was on the wrong point for sleeping or extraction, nothing happens. Like if that happened, things should be thrown away. Like there should be button like failed sleeping or failed extracting. And throw away this cup or something like that. And then have a new one. And also when the cup is like small, the handle position isn't correct, you fix that. And additionally, I was looking for that on the recipe book. I know that you have the current recipe on the top, but on the recipe book, the recipe is not like including everything. Can you add all of those back in? And additionally, for the game, I would like you to be able to ask them like, what do you want? And they will tell you what they want. And then it'll show up. And then you should ask like what size of cup you want? And then the size of cup should also be selected by me, like the player. So like that. And then after that, change points instead of like using points, can you change it to the money that I was earned? Like the proper amounts of prices for each products of my drinks. And yeah, that's all for now. And I will tell you more later
+
+**Result:** A mistimed extraction or steep ruins the drink and requires throwing away the cup. Customers reveal the drink and size through two questions; the player selects a matching cup. Cup art, full recipe book, menu prices, and earnings total were updated. GitHub publication details to be added after the version is live.
+
 ## Assignment instructions supplied by the student
 
 The professor asked for a project folder and Git repository, an initial website prompt and commit, a GitHub push, at least nine rounds of a new prompt followed by commit and push (and at least ten prompts beyond any in-class start), a final Markdown project description, a shareable hosted URL, and an email with the URL, GitHub repository, and all prompts.

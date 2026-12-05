@@ -22,18 +22,20 @@
           <div class="drink-visual"><div id="vessel" class="vessel empty"><div class="drink-liquid"></div><div class="drink-foam"></div><div class="drink-ice"></div><div class="vessel-label" id="vesselLabel">MIDNIGHT<br>CAFÉ</div></div><div class="cup-shadow"></div></div>
           <div class="counter-copy"><div class="overline">YOUR COUNTER</div><h2 id="drinkName">A clean cup, ready to go.</h2><p id="drinkStage">Choose an order to see the drink you are making.</p><div id="prepChips" class="prep-chips"></div></div>
         </div>
-        <div class="overlay" id="overlay"><div class="overlay-card"><span class="overlay-eyebrow" id="overlayEyebrow">THE NIGHT SHIFT</span><h1 id="overlayTitle">Welcome to<br>Midnight Café</h1><p id="overlayText">A rainy night in New York. A few customers wander in. Your job is to make their drinks well and keep the line moving.</p><div id="overlayHow" class="how-to"><strong>How to play</strong><br>Select a customer. Follow the recipe, use the extraction or steeping station at the right moment, and stop the timer in the green zone. Then serve the drink.</div><button id="startBtn" class="primary wide">Open the café</button><div id="overlayBest" class="best-score">Best score: 0</div></div></div>
+        <div class="overlay" id="overlay"><div class="overlay-card"><span class="overlay-eyebrow" id="overlayEyebrow">THE NIGHT SHIFT</span><h1 id="overlayTitle">Welcome to<br>Midnight Café</h1><p id="overlayText">A rainy night in New York. A few customers wander in. Your job is to make their drinks well and keep the line moving.</p><div id="overlayHow" class="how-to"><strong>How to play</strong><br>Ask a customer for their drink and cup size. Choose the right cup, then follow the recipe. Stop extraction or steeping in the green zone. If you miss it, throw the cup away and begin again.</div><button id="startBtn" class="primary wide">Open the café</button><div id="overlayBest" class="best-score">Best earnings: $0.00</div></div></div>
       </section>
       <section class="workspace" aria-label="Game controls">
-        <div class="stats"><div><span>SHIFT</span><strong id="time">100s</strong></div><div><span>SCORE</span><strong id="score">0</strong></div><div><span>HEARTS</span><strong id="hearts" class="hearts">♥ ♥ ♥</strong></div></div>
+        <div class="stats"><div><span>SHIFT</span><strong id="time">120s</strong></div><div><span>EARNED</span><strong id="score">$0.00</strong></div><div><span>HEARTS</span><strong id="hearts" class="hearts">♥ ♥ ♥</strong></div></div>
         <div class="section-head"><h2>Orders</h2><span id="queueCount">0 waiting</span></div>
         <div id="orders" class="orders"><p class="empty-orders">The café opens when you start your shift.</p></div>
+        <div class="conversation" id="conversation"><p>Open the café to greet your first customer.</p></div>
+        <div class="cup-choice" id="cupChoice"></div>
         <div class="section-head recipe-head"><h2>Current recipe</h2><span>Follow each step in order</span></div>
         <div id="currentRecipe" class="current-recipe"><p>Select a customer to see their recipe.</p></div>
         <div class="section-head ingredients-head"><h2>Ingredients</h2><span>Keys 1–9</span></div>
         <div id="ingredients" class="ingredient-grid"></div>
         <div class="station"><div class="station-copy"><strong id="stationTitle">Extraction station</strong><span id="stationHint">Add the first ingredient, then start the station.</span></div><div class="meter" id="meter" aria-label="Preparation timing meter"><div class="meter-zone"></div><div class="meter-marker" id="meterMarker"></div></div><button id="stationBtn" class="station-btn" disabled>Start extraction</button></div>
-        <div class="actions"><button id="clearBtn" class="secondary" disabled>Clear cup</button><button id="serveBtn" class="primary" disabled>Serve drink</button></div>
+        <div class="actions"><button id="clearBtn" class="secondary" disabled>Throw away cup</button><button id="serveBtn" class="primary" disabled>Serve drink</button></div>
         <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
         <details class="recipe-book"><summary>Recipe book <span>View all drinks</span></summary><div id="recipeList" class="recipe-list"></div></details>
       </section>
