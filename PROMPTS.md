@@ -12,7 +12,13 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 > Okay, I will do this project. Can you then start the info given by my professor? Use my Chrome page, create what my professor asked for. And you can ask me for help whenever it's needed. And then I will adjust the project after you make the first draft. Then we'll see how it works at the end
 
-**Result:** First version prepared locally. GitHub commit and push details will be added after those actions succeed.
+**Result:** First playable version published on GitHub Pages. GitHub commit `3b46672` ("Build first playable Midnight Cafe version"). The local command-line push could not reach GitHub from this workspace, so files were committed through GitHub's web upload instead.
+
+## More realistic café and deeper gameplay — prompt 2
+
+> Okay, here are some changes I would like you to make. So first I would like you to make this pages more realistic instead of using a bunch of icons. I need them to be more realistic. And then for an empty cup, whenever I click on something, the icons can only be a bottle of like drink or something. But I would like it to be specific, like what tea is it, what drink is it? And also for the recipe, I would like it to be more specific, like for the beans. Now the beans look kind of weird. It's not like coffee beans. So can you change that? And for like, I would like a more realistic pages instead of like everything's being a little bit too fake. And I really like that. Yeah, like brown, pink, and green thing on the pages. And there's a table icon. I don't know what are these. Can you try to fix these a little bit? And try to make the game a little bit more complicated instead of what we are having right now
+
+**Result:** Rebuilt the café scene and ingredient choices with realistic imagery, named each drink and ingredient, updated the cup preview, and added timed espresso/tea preparation, patience tips, combos, and recipe steps. GitHub commit details to be added after publication.
 
 ## Assignment instructions supplied by the student
 

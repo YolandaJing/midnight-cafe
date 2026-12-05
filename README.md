@@ -1,20 +1,32 @@
 # Midnight Café
 
-A small browser game about running a café during the night shift. Serve drinks before customers lose patience, build a combo, and try to beat your best score.
+A browser game about running a New York café on a rainy night. Make specific drinks, time the espresso extraction or tea steeping, and serve customers before they lose patience.
+
+**[Play the game](https://yolandajing.github.io/midnight-cafe/)**
 
 ## Play locally
 
 Open `index.html` in a browser. There is no install step and no account is needed.
 
-1. Start a 75-second shift.
-2. Select a customer and open the recipe book if you need help.
-3. Tap ingredients in the recipe's order, then select **Serve drink**.
-4. Earn points for the drink, patience tips, and consecutive correct orders.
+1. Open the café for a 100-second shift and select a customer's order.
+2. Follow the highlighted recipe steps. Add coffee beans or black tea first.
+3. Start extraction or steeping when the recipe calls for it, then stop the moving marker inside the green zone.
+4. Add the remaining ingredients in order and select **Serve drink**.
+5. Earn points for the drink, patience, consecutive orders, and well-timed preparation. Wrong drinks lose four points; a customer leaving costs a heart.
 
-Keys `1`–`7` add ingredients, **Enter** serves, and **Backspace** clears the cup. Sound is optional. The best score is stored in this browser.
+Keys `1`–`9` add ingredients, **Space** starts or stops the station, **Enter** serves, and **Backspace** clears the cup. Sound is optional. The best score is stored in this browser.
 
-## First version
+## Drinks and design
 
-The first version has four recipes, a customer queue, patience bars, a timer, three hearts, score combos, a replay screen, and responsive layout. The game is written in one self-contained HTML file so it can be hosted as a static website.
+- House double espresso: coffee beans → extract
+- Vanilla oat latte: coffee beans → extract → oat milk → vanilla syrup
+- Dark chocolate mocha: coffee beans → extract → dark cocoa → whole milk
+- Peach black iced tea: black tea → steep → peach syrup → ice → lemon
 
-The project prompt record is in [PROMPTS.md](PROMPTS.md). Future changes will be added as separate commits in response to the student's actual prompts.
+The café scene and ingredient photography make the workbench easier to read. The cup shows its drink name and changes as ingredients are prepared. The original brown, pink, and green palette remains.
+
+## Project files
+
+`index.html` holds the interface, `styles.css` the layout and visuals, and `game.js` the recipes and game rules. `cafe-interior.jpg` and `ingredients.jpg` are locally hosted image assets. No installation, account, or server is required.
+
+The actual student prompts and versions are recorded in [PROMPTS.md](PROMPTS.md).
