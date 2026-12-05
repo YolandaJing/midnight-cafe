@@ -26,6 +26,12 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 **Result:** A mistimed extraction or steep ruins the drink and requires throwing away the cup. Customers reveal the drink and size through two questions; the player selects a matching cup. Cup art, full recipe book, menu prices, and earnings total were updated. Published as GitHub commit `e49d137` ("Add customer dialogue cup sizes and failed drinks"). Commit `db656eb` refreshed the versioned assets so browsers load the current script and styles. These commits are one student prompt round.
 
+## Drag ingredients, pause, and restart — prompt 4
+
+> Okay, so here are some other updates I would like you to add. So instead of like clicking on the boxes, I need you to drag it to the cup. Like drag into it so it's more interactive and more cool. So do that. I'm able to like drop coffee beans using my mouse, like my mouse and able to drag it inside the cup and will appear like what is it right now. And yeah, but still I can use the number 1 to 0 for 5, 6, 7, 8, 9. That would be fine. You can keep that. And additionally, I would like you to be able to let me pause the game. Like now it's like continue every single second. Like I'm not able to pause and restart. So do that. And then yeah, that's pretty much all
+
+**Result:** Ingredients are dragged from the workbench into the cup, where each addition appears. Keys `1`–`9` still add ingredients. Pause freezes the shift, customer patience, and preparation timer; Resume continues and Restart begins a fresh shift. Published as the next GitHub version.
+
 ## Assignment instructions supplied by the student
 
 The professor asked for a project folder and Git repository, an initial website prompt and commit, a GitHub push, at least nine rounds of a new prompt followed by commit and push (and at least ten prompts beyond any in-class start), a final Markdown project description, a shareable hosted URL, and an email with the URL, GitHub repository, and all prompts.

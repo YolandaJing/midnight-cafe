@@ -6,23 +6,23 @@
   <meta name="theme-color" content="#2a211e">
   <meta name="description" content="Run a cozy New York café after dark. Prepare specific drinks, time each extraction, and serve your customers.">
   <title>Midnight Café — the night shift</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>MIDNIGHT <em>CAFÉ</em></span></div>
-      <div class="top-right"><span class="night-label">NEW YORK · OPEN LATE</span><button id="soundBtn" class="sound-btn" aria-label="Turn sound on">Sound off</button></div>
+      <div class="top-right"><span class="night-label">NEW YORK · OPEN LATE</span><button id="pauseBtn" class="sound-btn" disabled>Pause</button><button id="restartBtn" class="sound-btn" disabled>Restart</button><button id="soundBtn" class="sound-btn" aria-label="Turn sound on">Sound off</button></div>
     </header>
     <main class="game-layout">
       <section class="scene" aria-label="Café interior and prepared drink">
         <div class="scene-photo" role="img" aria-label="A warm café counter overlooking a rainy New York street at night"></div>
         <div class="scene-caption"><span class="scene-line"></span> THE NIGHT SHIFT <span class="scene-line"></span></div>
         <div class="counter-card">
-          <div class="drink-visual"><div id="vessel" class="vessel empty"><div class="drink-liquid"></div><div class="drink-foam"></div><div class="drink-ice"></div><div class="vessel-label" id="vesselLabel">MIDNIGHT<br>CAFÉ</div></div><div class="cup-shadow"></div></div>
+          <div class="drink-visual" id="dropZone" aria-label="Drop ingredients into the cup"><div id="vessel" class="vessel empty"><div class="drink-liquid"></div><div class="drink-foam"></div><div class="drink-ice"></div><div id="cupContents" class="cup-contents" aria-hidden="true"></div><div class="vessel-label" id="vesselLabel">MIDNIGHT<br>CAFÉ</div></div><div class="cup-shadow"></div><span class="drop-hint">DROP INTO CUP</span></div>
           <div class="counter-copy"><div class="overline">YOUR COUNTER</div><h2 id="drinkName">A clean cup, ready to go.</h2><p id="drinkStage">Choose an order to see the drink you are making.</p><div id="prepChips" class="prep-chips"></div></div>
         </div>
-        <div class="overlay" id="overlay"><div class="overlay-card"><span class="overlay-eyebrow" id="overlayEyebrow">THE NIGHT SHIFT</span><h1 id="overlayTitle">Welcome to<br>Midnight Café</h1><p id="overlayText">A rainy night in New York. A few customers wander in. Your job is to make their drinks well and keep the line moving.</p><div id="overlayHow" class="how-to"><strong>How to play</strong><br>Ask a customer for their drink and cup size. Choose the right cup, then follow the recipe. Stop extraction or steeping in the green zone. If you miss it, throw the cup away and begin again.</div><button id="startBtn" class="primary wide">Open the café</button><div id="overlayBest" class="best-score">Best earnings: $0.00</div></div></div>
+        <div class="overlay" id="overlay"><div class="overlay-card"><span class="overlay-eyebrow" id="overlayEyebrow">THE NIGHT SHIFT</span><h1 id="overlayTitle">Welcome to<br>Midnight Café</h1><p id="overlayText">A rainy night in New York. A few customers wander in. Your job is to make their drinks well and keep the line moving.</p><div id="overlayHow" class="how-to"><strong>How to play</strong><br>Ask for the drink and size, then choose a cup. Drag ingredients into the cup or press keys 1–9. Stop extraction or steeping in the green zone. You can pause or restart a shift at any time.</div><button id="startBtn" class="primary wide">Open the café</button><div id="overlayBest" class="best-score">Best earnings: $0.00</div></div></div>
       </section>
       <section class="workspace" aria-label="Game controls">
         <div class="stats"><div><span>SHIFT</span><strong id="time">120s</strong></div><div><span>EARNED</span><strong id="score">$0.00</strong></div><div><span>HEARTS</span><strong id="hearts" class="hearts">♥ ♥ ♥</strong></div></div>
@@ -32,7 +32,7 @@
         <div class="cup-choice" id="cupChoice"></div>
         <div class="section-head recipe-head"><h2>Current recipe</h2><span>Follow each step in order</span></div>
         <div id="currentRecipe" class="current-recipe"><p>Select a customer to see their recipe.</p></div>
-        <div class="section-head ingredients-head"><h2>Ingredients</h2><span>Keys 1–9</span></div>
+        <div class="section-head ingredients-head"><h2>Ingredients</h2><span>Drag to cup · keys 1–9</span></div>
         <div id="ingredients" class="ingredient-grid"></div>
         <div class="station"><div class="station-copy"><strong id="stationTitle">Extraction station</strong><span id="stationHint">Add the first ingredient, then start the station.</span></div><div class="meter" id="meter" aria-label="Preparation timing meter"><div class="meter-zone"></div><div class="meter-marker" id="meterMarker"></div></div><button id="stationBtn" class="station-btn" disabled>Start extraction</button></div>
         <div class="actions"><button id="clearBtn" class="secondary" disabled>Throw away cup</button><button id="serveBtn" class="primary" disabled>Serve drink</button></div>
@@ -41,6 +41,7 @@
       </section>
     </main>
   </div>
-  <script src="game.js?v=3"></script>
+  <div class="pause-screen hidden" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><div class="pause-card"><span class="overlay-eyebrow">TAKE A BREATHER</span><h2 id="pauseTitle">Shift paused</h2><p>The clock, customers, and preparation timer are stopped.</p><div class="pause-actions"><button id="resumeBtn" class="primary">Resume shift</button><button id="restartPausedBtn" class="secondary">Restart shift</button></div></div></div>
+  <script src="game.js?v=4"></script>
 </body>
 </html>

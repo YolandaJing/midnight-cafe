@@ -22,7 +22,7 @@ const $ = selector => document.querySelector(selector);
 const SHIFT_LENGTH = 120;
 const STATION_DURATION = 3.3;
 const SWEET_SPOT = [1.62, 2.51];
-const game = { running: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: 0, muted: true, frame: 0 };
+const game = { running: false, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: 0, muted: true, frame: 0 };
 let best = 0;
 try { best = Number(localStorage.getItem('midnight-cafe-best-earnings') || 0); } catch {}
 
@@ -51,6 +51,7 @@ function feedback(message, error = false) {
 function selectedOrder() { return game.orders.find(order => order.id === game.selected) || game.orders[0]; }
 function selectedRecipe() { const order = selectedOrder(); return order?.askedDrink ? recipes[order.recipe] : null; }
 function resetCup() { game.prep = []; game.cupSize = null; game.failed = null; game.station = null; }
+function isActive() { return game.running && !game.paused; }
 
 function renderStats() {
   $('#time').textContent = `${Math.ceil(game.time)}s`;
@@ -71,6 +72,7 @@ function renderOrders() {
       <span class="order-initial">${order.name[0]}</span><span><span class="order-name">${order.name}</span><span class="order-drink">${orderText}</span><span class="patience"><span class="${percent < 30 ? 'low' : ''}" style="width:${percent}%"></span></span></span><span class="order-time">${Math.ceil(order.patience)}s</span></button>`;
   }).join('');
   document.querySelectorAll('[data-order]').forEach(button => button.addEventListener('click', () => {
+    if (!isActive()) return;
     const id = Number(button.dataset.order);
     if (id === game.selected) return;
     if (game.cupSize || game.prep.length || game.station || game.failed) { feedback('Throw away the current cup before switching customers.', true); return; }
@@ -97,6 +99,7 @@ function renderConversation() {
     $('#conversation').innerHTML = `<p><strong>${order.name}:</strong> A ${order.size.toLowerCase()} ${recipes[order.recipe].name}, please.</p><span class="order-price">Menu price: ${money(recipes[order.recipe].prices[sizes.indexOf(order.size)])}</span>`;
   }
   $('#askBtn')?.addEventListener('click', () => {
+    if (!isActive()) return;
     if (!order.askedDrink) order.askedDrink = true;
     else order.askedSize = true;
     renderOrders();
@@ -104,6 +107,7 @@ function renderConversation() {
   });
   $('#cupChoice').innerHTML = order.askedSize ? `<strong>Choose a cup for ${order.name}</strong><div class="size-buttons">${sizes.map(size => `<button class="size-btn ${game.cupSize === size ? 'chosen' : ''}" data-size="${size}">${size}</button>`).join('')}</div><small>${game.cupSize ? (game.cupSize === order.size ? 'Correct cup selected.' : 'Check the requested size before serving.') : 'Pick a size before adding ingredients.'}</small>` : '';
   document.querySelectorAll('[data-size]').forEach(button => button.addEventListener('click', () => {
+    if (!isActive()) return;
     if (game.prep.length || game.station || game.failed) { feedback('Throw away this cup before choosing another size.', true); return; }
     game.cupSize = button.dataset.size;
     renderConversation(); renderRecipe(); renderCup();
@@ -145,8 +149,12 @@ function renderCup() {
   if (game.failed) stage = `Failed ${game.failed === 'Steep' ? 'steeping' : 'extraction'}. Throw away this cup and choose a fresh one.`;
   $('#drinkStage').textContent = stage;
   $('#prepChips').innerHTML = steps.map(step => `<span class="prep-chip">${step}</span>`).join('');
-  $('#clearBtn').disabled = !game.running || (!game.cupSize && !steps.length && !game.station && !game.failed);
-  $('#serveBtn').disabled = !game.running || !recipe || !steps.length || Boolean(game.station) || Boolean(game.failed);
+  $('#cupContents').innerHTML = steps.filter(step => ingredients.some(item => item.name === step)).map(step => {
+    const item = ingredients.find(ingredient => ingredient.name === step);
+    return `<span class="cup-item" style="--x:${item.x};--y:${item.y}" title="${step}"></span>`;
+  }).join('');
+  $('#clearBtn').disabled = !isActive() || (!game.cupSize && !steps.length && !game.station && !game.failed);
+  $('#serveBtn').disabled = !isActive() || !recipe || !steps.length || Boolean(game.station) || Boolean(game.failed);
 }
 
 function renderStation() {
@@ -156,12 +164,12 @@ function renderStation() {
   $('#stationTitle').textContent = kind === 'Steep' ? 'Tea steeping station' : 'Espresso extraction station';
   $('#stationHint').textContent = game.failed ? `Failed ${game.failed === 'Steep' ? 'steeping' : 'extraction'}. Throw away the cup.` : game.station ? 'Stop when the marker enters green.' : !recipe ? 'Ask the customer for their drink.' : !game.cupSize ? 'Choose the cup size first.' : next === kind ? 'Ready: press start, then stop in green.' : next === undefined ? 'Recipe ready. Serve the drink.' : `Next station step: ${kind.toLowerCase()} after the first ingredient.`;
   $('#stationBtn').textContent = game.station ? `Stop ${kind.toLowerCase()}` : `Start ${kind === 'Steep' ? 'steeping' : 'extraction'}`;
-  $('#stationBtn').disabled = !game.running || Boolean(game.failed) || (!game.station && (next !== kind || !game.cupSize));
+  $('#stationBtn').disabled = !isActive() || Boolean(game.failed) || (!game.station && (next !== kind || !game.cupSize));
   if (!game.station) $('#meterMarker').style.left = '0%';
 }
 
 function addIngredient(name) {
-  if (!game.running || !selectedRecipe()) return;
+  if (!isActive() || !selectedRecipe()) return;
   if (game.failed) { feedback('That drink is ruined. Throw away the cup first.', true); return; }
   if (!selectedOrder().askedSize || !game.cupSize) { feedback('Ask for the size and choose a cup first.', true); return; }
   if (game.station) { feedback('Stop the station before adding another ingredient.', true); return; }
@@ -190,7 +198,7 @@ function finishStation() {
 }
 
 function stationAction() {
-  if (!game.running) return;
+  if (!isActive()) return;
   if (game.station) { finishStation(); return; }
   const recipe = selectedRecipe();
   const next = recipe?.steps[game.prep.length];
@@ -201,7 +209,7 @@ function stationAction() {
 }
 
 function clearCup() {
-  if (!game.running || (!game.cupSize && !game.prep.length && !game.failed)) return;
+  if (!isActive() || (!game.cupSize && !game.prep.length && !game.failed)) return;
   game.discarded++;
   resetCup();
   feedback('Cup thrown away. Choose a fresh cup in the requested size.');
@@ -210,7 +218,7 @@ function clearCup() {
 
 function serve() {
   const order = selectedOrder();
-  if (!game.running || !order || !game.prep.length || game.station || game.failed) return;
+  if (!isActive() || !order || !game.prep.length || game.station || game.failed) return;
   const recipe = recipes[order.recipe];
   if (game.prep.join('|') !== recipe.steps.join('|') || game.cupSize !== order.size) {
     feedback(`That isn't the requested ${order.size.toLowerCase()} ${recipe.name}. Throw away the cup and try again.`, true);
@@ -242,7 +250,7 @@ function spawnOrder() {
 }
 
 function tick(now) {
-  if (!game.running) return;
+  if (!isActive()) return;
   const delta = Math.min(Math.max((now - game.lastFrame) / 1000, 0), .12);
   game.lastFrame = now;
   game.elapsed += delta;
@@ -272,16 +280,39 @@ function tick(now) {
 
 function startShift() {
   cancelAnimationFrame(game.frame);
-  Object.assign(game, { running: true, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: performance.now() });
+  Object.assign(game, { running: true, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: performance.now() });
   $('#overlay').classList.add('hidden');
+  renderPauseControls();
   feedback('The doors are open. Pick an order, then follow its recipe.');
   renderIngredients(); renderOrders(); renderStats(); spawnOrder();
   game.frame = requestAnimationFrame(tick);
 }
 
+function renderPauseControls() {
+  $('#pauseOverlay').classList.toggle('hidden', !game.paused);
+  $('#pauseBtn').disabled = !game.running;
+  $('#pauseBtn').textContent = game.paused ? 'Resume' : 'Pause';
+  $('#restartBtn').disabled = !game.running;
+  renderIngredients(); renderRecipe(); renderCup();
+}
+
+function togglePause() {
+  if (!game.running) return;
+  game.paused = !game.paused;
+  if (game.paused) cancelAnimationFrame(game.frame);
+  else {
+    game.lastFrame = performance.now();
+    game.frame = requestAnimationFrame(tick);
+  }
+  renderPauseControls();
+  feedback(game.paused ? 'Shift paused. The clock and customers are frozen.' : 'Shift resumed.');
+}
+
 function finishShift() {
   game.running = false;
+  game.paused = false;
   cancelAnimationFrame(game.frame);
+  renderPauseControls();
   if (game.earned > best) { best = game.earned; try { localStorage.setItem('midnight-cafe-best-earnings', String(best)); } catch {} }
   $('#overlayEyebrow').textContent = game.hearts ? 'SHIFT COMPLETE' : 'CAFÉ CLOSED EARLY';
   $('#overlayTitle').innerHTML = game.hearts ? 'Nice work,<br>barista.' : 'What a night.';
@@ -294,18 +325,53 @@ function finishShift() {
 }
 
 function renderIngredients() {
-  $('#ingredients').innerHTML = ingredients.map((item, i) => `<button class="ingredient" data-ingredient="${item.name}" ${game.running ? '' : 'disabled'}><span class="ingredient-photo" style="--x:${item.x};--y:${item.y}" aria-hidden="true"></span><span class="ingredient-name">${item.name}</span><span class="ingredient-key">${i + 1}</span></button>`).join('');
-  document.querySelectorAll('[data-ingredient]').forEach(button => button.addEventListener('click', () => addIngredient(button.dataset.ingredient)));
+  $('#ingredients').innerHTML = ingredients.map((item, i) => `<button class="ingredient" data-ingredient="${item.name}" draggable="${isActive()}" aria-label="Drag ${item.name} into the cup or press ${i + 1}" ${isActive() ? '' : 'disabled'}><span class="ingredient-photo" style="--x:${item.x};--y:${item.y}" aria-hidden="true"></span><span class="ingredient-name">${item.name}</span><span class="ingredient-key">${i + 1}</span></button>`).join('');
+  document.querySelectorAll('[data-ingredient]').forEach(button => {
+    button.addEventListener('dragstart', event => {
+      if (!isActive()) { event.preventDefault(); return; }
+      event.dataTransfer.setData('text/plain', button.dataset.ingredient);
+      event.dataTransfer.effectAllowed = 'copy';
+      button.classList.add('dragging');
+      $('#dropZone').classList.add('drag-ready');
+    });
+    button.addEventListener('dragend', () => {
+      button.classList.remove('dragging');
+      $('#dropZone').classList.remove('drag-ready', 'drag-over');
+    });
+  });
 }
+
+$('#dropZone').addEventListener('dragover', event => {
+  if (!isActive()) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'copy';
+  $('#dropZone').classList.add('drag-over');
+});
+$('#dropZone').addEventListener('dragleave', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) $('#dropZone').classList.remove('drag-over');
+});
+$('#dropZone').addEventListener('drop', event => {
+  event.preventDefault();
+  $('#dropZone').classList.remove('drag-over', 'drag-ready');
+  if (!isActive()) return;
+  const name = event.dataTransfer.getData('text/plain');
+  if (ingredients.some(item => item.name === name)) addIngredient(name);
+});
 
 $('#recipeList').innerHTML = recipes.map(recipe => `<div class="recipe-row"><strong>${recipe.name}</strong><p>${recipe.details}</p><div class="recipe-prices">Small ${money(recipe.prices[0])} · Regular ${money(recipe.prices[1])} · Large ${money(recipe.prices[2])}</div><ol>${recipe.steps.map(step => `<li>${step === 'Extract' ? 'Extract espresso: start, then stop the marker in green. An early or late stop ruins the cup.' : step === 'Steep' ? 'Steep black tea: start, then stop the marker in green. An early or late stop ruins the cup.' : 'Add ' + step.toLowerCase() + '.'}</li>`).join('')}</ol></div>`).join('');
 $('#soundBtn').addEventListener('click', () => { game.muted = !game.muted; $('#soundBtn').textContent = game.muted ? 'Sound off' : 'Sound on'; $('#soundBtn').setAttribute('aria-label', game.muted ? 'Turn sound on' : 'Turn sound off'); tone(); });
 $('#startBtn').addEventListener('click', startShift);
+$('#pauseBtn').addEventListener('click', togglePause);
+$('#resumeBtn').addEventListener('click', togglePause);
+$('#restartBtn').addEventListener('click', startShift);
+$('#restartPausedBtn').addEventListener('click', startShift);
 $('#stationBtn').addEventListener('click', stationAction);
 $('#clearBtn').addEventListener('click', clearCup);
 $('#serveBtn').addEventListener('click', serve);
 document.addEventListener('keydown', event => {
-  if (!game.running || event.target.matches('input,textarea,summary')) return;
+  if (event.target.matches('input,textarea,summary')) return;
+  if (game.running && event.key.toLowerCase() === 'p') { event.preventDefault(); togglePause(); return; }
+  if (!isActive()) return;
   const index = Number(event.key) - 1;
   if (index >= 0 && index < ingredients.length) { event.preventDefault(); addIngredient(ingredients[index].name); }
   else if (event.code === 'Space') { event.preventDefault(); stationAction(); }

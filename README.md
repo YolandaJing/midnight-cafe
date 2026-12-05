@@ -10,11 +10,11 @@ Open `index.html` in a browser. There is no install step and no account is neede
 
 1. Open the café for a 120-second shift. Choose a customer and ask what they would like, then ask what size they want.
 2. Choose a **Small**, **Regular**, or **Large** cup to match the request.
-3. Follow the highlighted recipe steps. Add coffee beans or black tea first.
+3. Follow the highlighted recipe steps. Drag coffee beans or black tea from the workbench into the cup first. Each ingredient appears in the cup when dropped.
 4. Start extraction or steeping when the recipe calls for it. Stop the moving marker inside the green zone. An early or late stop ruins the cup: select **Throw away cup**, choose a fresh size, and start over.
 5. Add the remaining ingredients in order and select **Serve drink**. The register earns the listed menu price. A customer leaving costs a heart.
 
-Keys `1`–`9` add ingredients, **Space** starts or stops the station, **Enter** serves, and **Backspace** throws away the cup. Sound is optional. The best earnings total is stored in this browser.
+Use **Pause** to freeze the shift clock, customer patience, and preparation timer; use **Resume** to continue. **Restart** starts a fresh shift, including from the pause screen. Keys `1`–`9` remain shortcuts for ingredients, **P** toggles pause, **Space** starts or stops the station, **Enter** serves, and **Backspace** throws away the cup. Sound is optional. The best earnings total is stored in this browser.
 
 ## Drinks and design
 
@@ -25,7 +25,7 @@ Keys `1`–`9` add ingredients, **Space** starts or stops the station, **Enter**
 
 The recipe book gives full steps and menu prices for all three sizes. The cup changes size when selected, including the espresso cup and its handle.
 
-The café scene and ingredient photography make the workbench easier to read. The cup shows its drink name and changes as ingredients are prepared. The original brown, pink, and green palette remains.
+The café scene and ingredient photography make the workbench easier to read. The cup shows its drink name and displays the ingredients as they are dropped in. The original brown, pink, and green palette remains.
 
 ## Project files
 

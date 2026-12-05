@@ -2,3 +2,25 @@
 .step.wrong{background:#f2d9d5;border-color:#d99491;color:#9b4d48}
 .order-name,.order-drink{display:block}
 .conversation{margin:10px 0 12px;padding:12px 14px;border:1px solid #d3b7a4;border-radius:10px;background:#fff8ee;color:#584037;font-size:.83rem;line-height:1.45}.conversation p{margin:0 0 8px}.conversation p:last-child{margin-bottom:0}.talk-btn{border:1px solid #9a6f61;background:#765145;color:#fff7eb;border-radius:7px;padding:8px 12px;font-size:.8rem;font-weight:800}.talk-btn:hover{background:#95644e}.order-price{color:#76865d;font-weight:850}.cup-choice{margin:0 0 17px;color:#4e3a32}.cup-choice:empty{display:none}.cup-choice>strong{display:block;font-size:.78rem;margin-bottom:7px}.cup-choice small{display:block;color:#856b5e;margin-top:6px}.size-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.size-btn{border:1px solid #c9ad99;background:#e9dac9;border-radius:7px;padding:9px 6px;color:#503a31;font-size:.8rem;font-weight:800}.size-btn.chosen{background:#a5b38e;border-color:#6d865e;color:#20341c;box-shadow:inset 0 0 0 1px #6d865e}.vessel.small{width:88px;height:104px;margin-top:22px}.vessel.espresso.small{width:78px;height:76px;margin-top:41px}.vessel.tea.small{width:82px;height:112px;margin-top:19px}.vessel.large{width:113px;height:146px;margin-top:0}.vessel.espresso.large{width:108px;height:112px;margin-top:20px}.vessel.tea.large{width:106px;height:153px;margin-top:0}.vessel.small:before{right:-20px;top:16px;width:18px;height:36px;border-width:7px;border-left:0;border-radius:0 15px 15px 0}.vessel.espresso.small:before{top:11px;height:29px}.vessel.espresso:not(.small):before{top:17px;height:40px}.vessel.failed{filter:grayscale(.65);box-shadow:inset -9px 0 17px #7d5b4868,8px 13px 11px #0c0a0a7a,0 0 0 4px #bc6461}.vessel.failed .drink-liquid{height:40%;background:linear-gradient(100deg,#4c332d,#81615b 45%,#4c332d)}.vessel.failed .vessel-label{color:#7b2927}.recipe-row{font-size:.83rem;line-height:1.5;padding:13px}.recipe-row p{margin:3px 0 7px}.recipe-prices{color:#4a6140;font-weight:800}.recipe-row ol{margin:8px 0 0;padding-left:19px}.recipe-row li{padding:2px 0}
+
+/* Ingredients are dragged from the workbench into the cup. */
+.ingredient:not(:disabled){cursor:grab}
+.ingredient:not(:disabled):active{cursor:grabbing}
+.ingredient.dragging{opacity:.48;transform:scale(.96)}
+.drink-visual{border:2px dashed transparent;border-radius:18px;transition:border-color .15s,background .15s,box-shadow .15s}
+.drink-visual.drag-ready{border-color:#9db786;background:#d5e8c521}
+.drink-visual.drag-over{border-color:#d5eeaf;background:#d5e8c55c;box-shadow:0 0 0 5px #b9d69350}
+.drop-hint{position:absolute;bottom:-4px;left:0;right:0;text-align:center;color:#f4ead2;font-size:.57rem;letter-spacing:.12em;font-weight:900;text-shadow:0 1px 3px #32231f;pointer-events:none;z-index:4}
+.cup-contents{position:absolute;z-index:4;top:16px;left:7px;right:7px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;pointer-events:none}
+.cup-item{display:block;width:25px;height:25px;flex:none;border:2px solid #fff2de;border-radius:50%;background-image:url('ingredients.jpg');background-size:300% 300%;background-position:var(--x) var(--y);box-shadow:0 2px 4px #2417139c}
+.vessel.small .cup-item{width:21px;height:21px}
+.vessel.espresso.small .cup-contents{top:5px}
+.sound-btn:disabled{opacity:.5;cursor:not-allowed}
+.pause-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#160f0dbd;backdrop-filter:blur(7px);padding:20px}
+.pause-screen.hidden{display:none}
+.pause-card{width:min(410px,100%);padding:30px;border-radius:17px;background:#f6e9d8;color:#49372d;box-shadow:0 24px 70px #100b0bb0;text-align:center}
+.pause-card h2{font:normal 2.3rem Georgia,serif;margin:12px 0}
+.pause-card p{font-size:.9rem;line-height:1.5;margin:0 0 22px;color:#705b50}
+.pause-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pause-actions button{min-width:145px}
+@media(max-width:520px){.top-right{gap:5px}.top-right .sound-btn{padding:7px;font-size:.66rem}.drop-hint{bottom:-8px;font-size:.51rem}}
