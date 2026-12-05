@@ -122,7 +122,7 @@ function renderStation() {
   const next = recipe?.steps[game.prep.length];
   const kind = recipe?.type === 'tea' ? 'Steep' : 'Extract';
   $('#stationTitle').textContent = kind === 'Steep' ? 'Tea steeping station' : 'Espresso extraction station';
-  $('#stationHint').textContent = game.station ? 'Stop when the marker enters green.' : next === kind ? 'Ready: press start, then stop in green.' : `Next station step: ${kind.toLowerCase()} after the first ingredient.`;
+  $('#stationHint').textContent = game.station ? 'Stop when the marker enters green.' : !recipe ? 'Choose an order to begin.' : next === kind ? 'Ready: press start, then stop in green.' : next === undefined ? 'Recipe ready. Serve the drink.' : `Next station step: ${kind.toLowerCase()} after the first ingredient.`;
   $('#stationBtn').textContent = game.station ? `Stop ${kind.toLowerCase()}` : `Start ${kind === 'Steep' ? 'steeping' : 'extraction'}`;
   $('#stationBtn').disabled = !game.running || (!game.station && next !== kind);
   if (!game.station) $('#meterMarker').style.left = '0%';
