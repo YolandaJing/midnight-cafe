@@ -8,13 +8,13 @@ A browser game about running a New York café on a rainy night. Talk to customer
 
 Open `index.html` in a browser. There is no install step and no account is needed.
 
-1. Open the café for a 120-second shift. Ask each customer for their drink, size, and whether it is for here or takeaway.
+1. Choose a 90, 120, or 180 second shift and open the café. Ask each customer for their drink, size, and whether it is for here or takeaway.
 2. Print the order tag, which lists the customer's name, drink, size, and service choice. Choose a matching **Small**, **Regular**, or **Large** cup below the printer. For takeaway orders, the cup changes to a lidded paper cup for hot drinks or a clear lidded cup with a straw for iced drinks. Drag the printed tag onto the cup (or click the tag). The tag appears on the cup.
 3. Follow the highlighted recipe steps. Drag coffee beans or black tea from the workbench into the labeled cup first. Each ingredient appears in the cup when dropped.
 4. Start extraction or steeping when the recipe calls for it. Stop the moving marker inside the green zone. An early or late stop ruins the cup: select **Throw away cup**, choose a fresh size, and start over.
 5. Add the remaining ingredients in order and select **Serve drink**. The register earns the listed menu price. A customer leaving costs a heart.
 
-You must attach the order tag before making or serving a drink. A discarded cup needs a newly printed tag. Use **Pause** to freeze the shift clock, customer patience, and preparation timer; use **Resume** to continue. **Restart** starts a fresh shift, including from the pause screen. Keys `1`–`9` remain shortcuts for ingredients, **L** prints or sticks the tag, **P** toggles pause, **Space** starts or stops the station, **Enter** serves, and **Backspace** throws away the cup. Sound is optional. The best earnings total is stored in this browser.
+You must attach the order tag before making or serving a drink. A discarded cup needs a newly printed tag. Use **Pause** to freeze the shift clock, customer patience, and preparation timer; use **Resume** to continue. **Restart** starts a fresh shift at the selected length, including from the pause screen. After a shift, you can pick a different length before playing again. Keys `1`–`9` remain shortcuts for ingredients, **L** prints or sticks the tag, **P** toggles pause, **Space** starts or stops the station, **Enter** serves, and **Backspace** throws away the cup. Sound is optional. The best earnings total is stored in this browser.
 
 ## Drinks and design
 

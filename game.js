@@ -25,10 +25,10 @@ const names = ['Maya', 'Alex', 'Jordan', 'Sam', 'Riley', 'Jamie', 'Taylor', 'Cas
 const sizes = ['Small', 'Regular', 'Large'];
 const money = amount => '$' + amount.toFixed(2);
 const $ = selector => document.querySelector(selector);
-const SHIFT_LENGTH = 120;
+let selectedDuration = 120;
 const STATION_DURATION = 3.3;
 const SWEET_SPOT = [1.62, 2.51];
-const game = { running: false, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, cupService: null, label: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: 0, muted: true, frame: 0 };
+const game = { running: false, paused: false, duration: selectedDuration, time: selectedDuration, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, cupService: null, label: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: 0, muted: true, frame: 0 };
 let best = 0;
 try { best = Number(localStorage.getItem('midnight-cafe-best-earnings') || 0); } catch {}
 
@@ -347,7 +347,7 @@ function tick(now) {
   const delta = Math.min(Math.max((now - game.lastFrame) / 1000, 0), .12);
   game.lastFrame = now;
   game.elapsed += delta;
-  game.time = Math.max(0, SHIFT_LENGTH - game.elapsed);
+  game.time = Math.max(0, game.duration - game.elapsed);
   game.nextArrival -= delta;
   if (game.nextArrival <= 0) { spawnOrder(); game.nextArrival = 17 + Math.random() * 5; }
   if (game.station) {
@@ -373,7 +373,7 @@ function tick(now) {
 
 function startShift() {
   cancelAnimationFrame(game.frame);
-  Object.assign(game, { running: true, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, cupService: null, label: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: performance.now() });
+  Object.assign(game, { running: true, paused: false, duration: selectedDuration, time: selectedDuration, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, cupService: null, label: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: performance.now() });
   $('#overlay').classList.add('hidden');
   renderPauseControls();
   feedback('The doors are open. Ask for the drink, size, and here or takeaway, then print its tag.');
@@ -409,7 +409,7 @@ function finishShift() {
   if (game.earned > best) { best = game.earned; try { localStorage.setItem('midnight-cafe-best-earnings', String(best)); } catch {} }
   $('#overlayEyebrow').textContent = game.hearts ? 'SHIFT COMPLETE' : 'CAFÉ CLOSED EARLY';
   $('#overlayTitle').innerHTML = game.hearts ? 'Nice work,<br>barista.' : 'What a night.';
-  $('#overlayText').textContent = `You served ${game.served} drink${game.served === 1 ? '' : 's'} and earned ${money(game.earned)}. ${game.discarded} cup${game.discarded === 1 ? '' : 's'} discarded. ${game.missed ? `${game.missed} customer${game.missed === 1 ? '' : 's'} left before being served.` : 'Every customer stayed for their drink.'}`;
+  $('#overlayText').textContent = `In this ${game.duration}-second shift, you served ${game.served} drink${game.served === 1 ? '' : 's'} and earned ${money(game.earned)}. ${game.discarded} cup${game.discarded === 1 ? '' : 's'} discarded. ${game.missed ? `${game.missed} customer${game.missed === 1 ? '' : 's'} left before being served.` : 'Every customer stayed for their drink.'}`;
   $('#overlayHow').innerHTML = '<strong>Next shift</strong><br>Ask for the drink, size, and here or takeaway. Print its order tag, choose the cup, then attach the tag before making the drink.';
   $('#startBtn').textContent = 'Play another shift';
   $('#overlayBest').textContent = `Best earnings: ${money(best)}`;
@@ -461,6 +461,15 @@ $('#recipeList').innerHTML = `<h3 class="recipe-category">Coffee · ${coffeeReci
 $('#soundBtn').addEventListener('click', () => { game.muted = !game.muted; $('#soundBtn').textContent = game.muted ? 'Sound off' : 'Sound on'; $('#soundBtn').setAttribute('aria-label', game.muted ? 'Turn sound on' : 'Turn sound off'); tone(); });
 $('#printBtn').addEventListener('click', printLabel);
 $('#startBtn').addEventListener('click', startShift);
+document.querySelectorAll('[data-duration]').forEach(button => button.addEventListener('click', () => {
+  selectedDuration = Number(button.dataset.duration);
+  document.querySelectorAll('[data-duration]').forEach(option => {
+    const selected = option === button;
+    option.classList.toggle('selected', selected);
+    option.setAttribute('aria-pressed', String(selected));
+  });
+  if (!game.running) $('#time').textContent = `${selectedDuration}s`;
+}));
 $('#pauseBtn').addEventListener('click', togglePause);
 $('#resumeBtn').addEventListener('click', togglePause);
 $('#restartBtn').addEventListener('click', startShift);

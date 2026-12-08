@@ -62,6 +62,12 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 **Result:** Added a third customer question for in-store or takeaway service. The tag includes the service choice. The chosen size becomes a lidded paper cup for hot takeaway drinks or a clear lidded cup with a straw for iced takeaway drinks; in-store cups remain as before. The recipe and serving flow are the same. Published as the next GitHub version.
 
+## Choose shift length — prompt 10
+
+> Uh, give another thing that I can choose how many seconds I want to play for this game. Like there would be a 90 second choice, a 120 second choice, a 180 second choice, like that
+
+**Result:** Added 90, 120, and 180 second choices to the welcome and replay screen. The timer counts down from the selected duration; Restart keeps that length, and the player can choose another length before the next shift. Published as the next GitHub version.
+
 ## Assignment instructions supplied by the student
 
 The professor asked for a project folder and Git repository, an initial website prompt and commit, a GitHub push, at least nine rounds of a new prompt followed by commit and push (and at least ten prompts beyond any in-class start), a final Markdown project description, a shareable hosted URL, and an email with the URL, GitHub repository, and all prompts.
