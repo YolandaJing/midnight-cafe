@@ -32,6 +32,12 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 **Result:** Ingredients are dragged from the workbench into the cup, where each addition appears. Keys `1`–`9` still add ingredients. Pause freezes the shift, customer patience, and preparation timer; Resume continues and Restart begins a fresh shift. Published as the next GitHub version.
 
+## More coffee recipes — prompt 5
+
+> Can we have more recipe of different like kind of coffee instead of what we have right now? It's kind of like too limited.
+
+**Result:** Added six more coffee orders: classic café latte, chocolate oat latte, iced double espresso, iced vanilla latte, iced mocha, and iced vanilla oat latte. The recipe book now groups nine coffees and one tea, and iced coffee uses a clear glass. Published as the next GitHub version.
+
 ## Assignment instructions supplied by the student
 
 The professor asked for a project folder and Git repository, an initial website prompt and commit, a GitHub push, at least nine rounds of a new prompt followed by commit and push (and at least ten prompts beyond any in-class start), a final Markdown project description, a shareable hosted URL, and an email with the URL, GitHub repository, and all prompts.

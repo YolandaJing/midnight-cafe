@@ -21,9 +21,15 @@ Use **Pause** to freeze the shift clock, customer patience, and preparation time
 - House double espresso: coffee beans → extract
 - Vanilla oat latte: coffee beans → extract → oat milk → vanilla syrup
 - Dark chocolate mocha: coffee beans → extract → dark cocoa → whole milk
+- Classic café latte: coffee beans → extract → whole milk
+- Chocolate oat latte: coffee beans → extract → dark cocoa → oat milk
+- Iced double espresso: coffee beans → extract → ice
+- Iced vanilla latte: coffee beans → extract → vanilla syrup → whole milk → ice
+- Iced mocha: coffee beans → extract → dark cocoa → whole milk → ice
+- Iced vanilla oat latte: coffee beans → extract → vanilla syrup → oat milk → ice
 - Peach black iced tea: black tea → steep → peach syrup → ice → lemon
 
-The recipe book gives full steps and menu prices for all three sizes. The cup changes size when selected, including the espresso cup and its handle.
+The recipe book groups nine coffees and one tea, with full steps and menu prices for all three sizes. The cup changes size when selected, including the espresso cup and its handle. Iced coffees appear in a clear glass.
 
 The café scene and ingredient photography make the workbench easier to read. The cup shows its drink name and displays the ingredients as they are dropped in. The original brown, pink, and green palette remains.
 

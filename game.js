@@ -2,6 +2,12 @@ const recipes = [
   { name: 'House double espresso', short: 'Double espresso', type: 'espresso', prices: [3.50, 4.50, 5.50], details: 'Freshly ground coffee beans, pulled as a double shot.', steps: ['Coffee beans', 'Extract'] },
   { name: 'Vanilla oat latte', short: 'Oat latte', type: 'latte', prices: [5.25, 6.25, 7.25], details: 'Double espresso with steamed oat milk and vanilla syrup.', steps: ['Coffee beans', 'Extract', 'Oat milk', 'Vanilla syrup'] },
   { name: 'Dark chocolate mocha', short: 'Mocha', type: 'mocha', prices: [5.75, 6.75, 7.75], details: 'Double espresso, dark cocoa, and steamed whole milk.', steps: ['Coffee beans', 'Extract', 'Dark cocoa', 'Whole milk'] },
+  { name: 'Classic café latte', short: 'Café latte', type: 'latte', prices: [4.75, 5.75, 6.75], details: 'A double espresso finished with whole milk.', steps: ['Coffee beans', 'Extract', 'Whole milk'] },
+  { name: 'Chocolate oat latte', short: 'Choc oat latte', type: 'mocha', prices: [5.75, 6.75, 7.75], details: 'Espresso and dark cocoa softened with oat milk.', steps: ['Coffee beans', 'Extract', 'Dark cocoa', 'Oat milk'] },
+  { name: 'Iced double espresso', short: 'Iced espresso', type: 'iced-coffee', prices: [3.75, 4.75, 5.75], details: 'A freshly extracted double espresso poured over ice.', steps: ['Coffee beans', 'Extract', 'Ice'] },
+  { name: 'Iced vanilla latte', short: 'Iced vanilla', type: 'iced-coffee', prices: [5.50, 6.50, 7.50], details: 'Espresso, vanilla syrup, whole milk, and ice.', steps: ['Coffee beans', 'Extract', 'Vanilla syrup', 'Whole milk', 'Ice'] },
+  { name: 'Iced mocha', short: 'Iced mocha', type: 'iced-coffee', prices: [6.00, 7.00, 8.00], details: 'Chilled espresso with dark cocoa, whole milk, and ice.', steps: ['Coffee beans', 'Extract', 'Dark cocoa', 'Whole milk', 'Ice'] },
+  { name: 'Iced vanilla oat latte', short: 'Iced oat latte', type: 'iced-coffee', prices: [5.75, 6.75, 7.75], details: 'Espresso, vanilla syrup, oat milk, and ice.', steps: ['Coffee beans', 'Extract', 'Vanilla syrup', 'Oat milk', 'Ice'] },
   { name: 'Peach black iced tea', short: 'Peach iced tea', type: 'tea', prices: [4.50, 5.50, 6.50], details: 'Steeped black tea with peach syrup, ice, and fresh lemon.', steps: ['Black tea', 'Steep', 'Peach syrup', 'Ice', 'Lemon'] }
 ];
 const ingredients = [
@@ -358,7 +364,10 @@ $('#dropZone').addEventListener('drop', event => {
   if (ingredients.some(item => item.name === name)) addIngredient(name);
 });
 
-$('#recipeList').innerHTML = recipes.map(recipe => `<div class="recipe-row"><strong>${recipe.name}</strong><p>${recipe.details}</p><div class="recipe-prices">Small ${money(recipe.prices[0])} · Regular ${money(recipe.prices[1])} · Large ${money(recipe.prices[2])}</div><ol>${recipe.steps.map(step => `<li>${step === 'Extract' ? 'Extract espresso: start, then stop the marker in green. An early or late stop ruins the cup.' : step === 'Steep' ? 'Steep black tea: start, then stop the marker in green. An early or late stop ruins the cup.' : 'Add ' + step.toLowerCase() + '.'}</li>`).join('')}</ol></div>`).join('');
+const recipeCard = recipe => `<div class="recipe-row"><strong>${recipe.name}</strong><p>${recipe.details}</p><div class="recipe-prices">Small ${money(recipe.prices[0])} · Regular ${money(recipe.prices[1])} · Large ${money(recipe.prices[2])}</div><ol>${recipe.steps.map(step => `<li>${step === 'Extract' ? 'Extract espresso: start, then stop the marker in green. An early or late stop ruins the cup.' : step === 'Steep' ? 'Steep black tea: start, then stop the marker in green. An early or late stop ruins the cup.' : 'Add ' + step.toLowerCase() + '.'}</li>`).join('')}</ol></div>`;
+const coffeeRecipes = recipes.filter(recipe => recipe.type !== 'tea');
+document.querySelector('.recipe-book summary span').textContent = `${recipes.length} drinks`;
+$('#recipeList').innerHTML = `<h3 class="recipe-category">Coffee · ${coffeeRecipes.length} drinks</h3>${coffeeRecipes.map(recipeCard).join('')}<h3 class="recipe-category">Tea</h3>${recipes.filter(recipe => recipe.type === 'tea').map(recipeCard).join('')}`;
 $('#soundBtn').addEventListener('click', () => { game.muted = !game.muted; $('#soundBtn').textContent = game.muted ? 'Sound off' : 'Sound on'; $('#soundBtn').setAttribute('aria-label', game.muted ? 'Turn sound on' : 'Turn sound off'); tone(); });
 $('#startBtn').addEventListener('click', startShift);
 $('#pauseBtn').addEventListener('click', togglePause);
