@@ -26,6 +26,7 @@ const sizes = ['Small', 'Regular', 'Large'];
 const money = amount => '$' + amount.toFixed(2);
 const $ = selector => document.querySelector(selector);
 let selectedDuration = 120;
+let selectedTheme = 'midnight';
 const STATION_DURATION = 3.3;
 const SWEET_SPOT = [1.62, 2.51];
 const game = { running: false, paused: false, duration: selectedDuration, time: selectedDuration, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, cupService: null, label: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: 0, muted: true, frame: 0 };
@@ -132,7 +133,7 @@ function renderTicket() {
   $('#labelStation').dataset.state = !order?.askedService ? 'waiting' : !game.label ? 'ready' : game.label.attached ? 'attached' : 'printed';
   $('#printerDisplay').textContent = !order?.askedService ? 'WAITING FOR ORDER' : !game.label ? `${order.name.toUpperCase()} / ${order.size.toUpperCase()} / ${order.service === 'Takeaway' ? 'TO GO' : 'HERE'}` : game.label.attached ? 'TAG ON CUP' : 'TAG PRINTED';
   $('#labelHint').textContent = !order || !order.askedService ? 'Ask for the drink, size, and here or takeaway first.' : !game.label ? 'Print the tag, then choose a cup below.' : game.label.attached ? 'Tag attached to the cup. Make the drink.' : !game.cupSize ? 'Choose the requested cup below, then drag the tag onto it.' : 'Drag the printed tag onto the cup, or click the tag to stick it on.';
-  $('#ticketTray').innerHTML = game.label ? game.label.attached ? '<span class="label-done">✓ Tag on cup</span>' : `<button id="printedTicket" class="printed-ticket" ${isActive() ? '' : 'disabled'} aria-label="Drag or click to stick ${game.label.name}'s order tag onto the cup"><span class="ticket-kicker">MIDNIGHT CAFÉ · ORDER TAG</span><strong>${game.label.name}</strong><span>${game.label.size} · ${game.label.drink}</span><span>${game.label.service === 'Takeaway' ? 'TAKEAWAY' : 'FOR HERE'}</span><small>DRAG TO CUP ↗</small></button>` : '';
+  $('#ticketTray').innerHTML = game.label ? game.label.attached ? '<span class="label-done">✓ Tag on cup</span>' : `<button id="printedTicket" class="printed-ticket" ${isActive() ? '' : 'disabled'} aria-label="Drag or click to stick ${game.label.name}'s order tag onto the cup"><span class="ticket-kicker">${selectedTheme === 'morning' ? 'MORNING' : 'MIDNIGHT'} CAFÉ · ORDER TAG</span><strong>${game.label.name}</strong><span>${game.label.size} · ${game.label.drink}</span><span>${game.label.service === 'Takeaway' ? 'TAKEAWAY' : 'FOR HERE'}</span><small>DRAG TO CUP ↗</small></button>` : '';
   const ticket = $('#printedTicket');
   if (!ticket) return;
   let drag = null;
@@ -230,7 +231,7 @@ function renderCup() {
   const baseReady = steps.includes('Extract') || steps.includes('Steep');
   const milked = steps.includes('Oat milk') || steps.includes('Whole milk');
   vessel.className = `vessel ${recipe?.type || 'empty'} ${game.cupSize?.toLowerCase() || 'regular'} ${game.cupService === 'Takeaway' ? 'takeaway' : ''} ${baseReady ? 'has-liquid' : ''} ${milked ? 'milked' : ''} ${steps.includes('Ice') ? 'iced' : ''} ${game.failed ? 'failed' : ''} ${game.label?.attached ? 'labeled' : ''}`;
-  $('#vesselLabel').innerHTML = game.failed ? 'FAILED<br>DRINK' : recipe ? recipe.short.toUpperCase().replace(' ', '<br>') : 'MIDNIGHT<br>CAFÉ';
+  $('#vesselLabel').innerHTML = game.failed ? 'FAILED<br>DRINK' : recipe ? recipe.short.toUpperCase().replace(' ', '<br>') : `${selectedTheme === 'morning' ? 'MORNING' : 'MIDNIGHT'}<br>CAFÉ`;
   $('#cupSticker').innerHTML = game.label?.attached ? `<span class="sticker-name">${game.label.name}</span><span class="sticker-size">${game.label.size.toUpperCase()} · ${game.label.service === 'Takeaway' ? 'TO GO' : 'HERE'}</span><span class="sticker-drink">${game.label.drink}</span>` : '';
   $('#drinkName').textContent = game.failed ? 'This drink is ruined.' : recipe ? `${game.cupSize ? game.cupSize + ' ' : ''}${recipe.name}` : 'A clean cup, ready to go.';
   let stage = 'Ask the customer what they want.';
@@ -381,6 +382,24 @@ function startShift() {
   game.frame = requestAnimationFrame(tick);
 }
 
+function applyTheme() {
+  const morning = selectedTheme === 'morning';
+  document.body.dataset.theme = selectedTheme;
+  document.title = `${morning ? 'Morning' : 'Midnight'} Café — the ${morning ? 'morning' : 'night'} shift`;
+  document.querySelector('meta[name="theme-color"]').content = morning ? '#f4e8d2' : '#2a211e';
+  $('#brandText').innerHTML = `${morning ? 'MORNING' : 'MIDNIGHT'} <em>CAFÉ</em>`;
+  $('#timeLabel').textContent = morning ? 'NEW YORK · GOOD MORNING' : 'NEW YORK · OPEN LATE';
+  $('#shiftCaption').textContent = morning ? 'THE MORNING SHIFT' : 'THE NIGHT SHIFT';
+  $('.scene-photo').setAttribute('aria-label', morning ? 'A sunlit café counter overlooking a clear New York morning' : 'A warm café counter overlooking a rainy New York street at night');
+  $('#printerLogo').innerHTML = `${morning ? 'MORNING' : 'MIDNIGHT'}<br>CAFÉ`;
+  if (!game.elapsed) {
+    $('#overlayEyebrow').textContent = morning ? 'THE MORNING SHIFT' : 'THE NIGHT SHIFT';
+    $('#overlayTitle').innerHTML = `Welcome to<br>${morning ? 'Morning' : 'Midnight'} Café`;
+    $('#overlayText').textContent = morning ? 'A sunny morning in New York. A few customers wander in. Your job is to make their drinks well and keep the line moving.' : 'A rainy night in New York. A few customers wander in. Your job is to make their drinks well and keep the line moving.';
+  }
+  renderTicket(); renderCup();
+}
+
 function renderPauseControls() {
   $('#pauseOverlay').classList.toggle('hidden', !game.paused);
   $('#pauseBtn').disabled = !game.running;
@@ -461,6 +480,15 @@ $('#recipeList').innerHTML = `<h3 class="recipe-category">Coffee · ${coffeeReci
 $('#soundBtn').addEventListener('click', () => { game.muted = !game.muted; $('#soundBtn').textContent = game.muted ? 'Sound off' : 'Sound on'; $('#soundBtn').setAttribute('aria-label', game.muted ? 'Turn sound on' : 'Turn sound off'); tone(); });
 $('#printBtn').addEventListener('click', printLabel);
 $('#startBtn').addEventListener('click', startShift);
+document.querySelectorAll('[data-theme-option]').forEach(button => button.addEventListener('click', () => {
+  selectedTheme = button.dataset.themeOption;
+  document.querySelectorAll('[data-theme-option]').forEach(option => {
+    const selected = option === button;
+    option.classList.toggle('selected', selected);
+    option.setAttribute('aria-pressed', String(selected));
+  });
+  applyTheme();
+}));
 document.querySelectorAll('[data-duration]').forEach(button => button.addEventListener('click', () => {
   selectedDuration = Number(button.dataset.duration);
   document.querySelectorAll('[data-duration]').forEach(option => {

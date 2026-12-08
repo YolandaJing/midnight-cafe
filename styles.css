@@ -110,3 +110,50 @@
 .duration-btn.selected{border-color:#70875e;background:#dbe7d0;color:#3e5735;box-shadow:inset 0 0 0 1px #8ca479}
 @media(max-width:850px){.overlay{overflow-y:auto;place-items:start center}}
 @media(max-width:520px){.duration-picker{margin-bottom:10px}.duration-btn{font-size:.66rem}.how-to{margin:12px 0}}
+
+/* Both café modes share the same layout and game controls. */
+.theme-picker{margin:0 0 13px;text-align:left}
+.theme-picker>strong{display:block;margin-bottom:7px;color:#564339;font-size:.76rem}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.theme-btn{min-height:46px;padding:6px 10px;border:1px solid #cbb5a4;border-radius:8px;background:#fdf6ed;color:#604c40;text-align:left;font-size:.79rem;font-weight:850}
+.theme-btn span{display:block;margin-top:2px;color:#947d6e;font-size:.64rem;font-weight:650}
+.theme-btn:hover{border-color:#83986d;background:#f3f0e6}
+.theme-btn.selected{border-color:#725750;background:#e7d6d0;color:#573f38;box-shadow:inset 0 0 0 1px #ad8981}
+.theme-btn.selected span{color:#74584f}
+body[data-theme="morning"]{background:radial-gradient(circle at 18% -12%,#fff7de 0,transparent 45%),#efe9dc;color:#433c30}
+body[data-theme="morning"] .brand{color:#44553f}
+body[data-theme="morning"] .brand em{color:#b67679}
+body[data-theme="morning"] .night-label{color:#788764}
+body[data-theme="morning"] .sound-btn{background:#f8f1e5;border-color:#c9bdaa;color:#5a6a50}
+body[data-theme="morning"] .scene{border-color:#cbb699;box-shadow:0 18px 45px #735e4033}
+body[data-theme="morning"] .scene-photo{background-image:linear-gradient(180deg,#fff7d412 0 45%,#65533b45 100%),url('cafe-morning.jpg');filter:saturate(1.05)}
+body[data-theme="morning"] .scene-caption{color:#364532;text-shadow:0 1px 9px #fff8e9,0 1px 2px #fff8e9}
+body[data-theme="morning"] .scene-line{border-color:#687e5b}
+body[data-theme="morning"] .counter-card{background:#fff7e9dc;border-color:#fff8eb;box-shadow:0 12px 36px #5e4b2d48}
+body[data-theme="morning"] .overline{color:#6b865a}
+body[data-theme="morning"] .counter-copy h2{color:#3c4c39}
+body[data-theme="morning"] .counter-copy p{color:#5b5848}
+body[data-theme="morning"] .prep-chip{background:#eceddc;border-color:#b7c5a5;color:#4b6244}
+body[data-theme="morning"] .drop-hint{color:#445b3e;text-shadow:0 1px 3px #fff7e9}
+body[data-theme="morning"] .workspace{background:#fffaf0;border-color:#d4c6a9;box-shadow:0 18px 45px #735e4033}
+body[data-theme="morning"] .stats{background:#f3e9d8;border-color:#d7c6a9}
+body[data-theme="morning"] .stats>div+div{border-color:#d7c6a9}
+body[data-theme="morning"] .stats strong{color:#4c6044}
+body[data-theme="morning"] .order.selected{background:#f1f3e7;border-color:#90a27c;border-left-color:#6f8b62}
+body[data-theme="morning"] .conversation{background:#fff9ef;border-color:#d4c7ac}
+body[data-theme="morning"] .label-station{background:linear-gradient(145deg,#f0f2e7,#e9eddf);border-color:#b9c7ae}
+body[data-theme="morning"] .printer-machine{background:linear-gradient(160deg,#879582,#65745f 65%,#52624f);border-color:#52634f}
+body[data-theme="morning"] .printer-lid{background:linear-gradient(165deg,#9baa91,#6c8069);border-bottom-color:#4c5d49}
+body[data-theme="morning"] .print-btn{background:linear-gradient(#d9a399,#b77e78);border-color:#825b55}
+body[data-theme="morning"] .primary{background:#748b67;box-shadow:0 3px 0 #506449}
+body[data-theme="morning"] .primary:hover:not(:disabled){background:#607b57}
+body[data-theme="morning"] .secondary{background:#eadbd3;color:#69524a}
+body[data-theme="morning"] .size-btn.chosen{background:#d5e5c8;border-color:#829b71}
+body[data-theme="morning"] .station{background:#edf1e5;border-color:#bbcba8}
+body[data-theme="morning"] .overlay{background:#fff8e57d}
+body[data-theme="morning"] .overlay-card{background:#fff9ee;border-color:#e1cfb1;box-shadow:0 22px 55px #5e4b2d69}
+body[data-theme="morning"] .overlay-eyebrow{color:#78906b}
+body[data-theme="morning"] .theme-btn.selected{background:#dcead2;border-color:#80996f;color:#3e5b3c;box-shadow:inset 0 0 0 1px #94ac82}
+body[data-theme="morning"] .theme-btn.selected span{color:#64815b}
+body[data-theme="morning"] .pause-screen{background:#e6e3d3ad}
+@media(max-width:520px){.theme-picker{margin-bottom:10px}.theme-btn{font-size:.73rem}}

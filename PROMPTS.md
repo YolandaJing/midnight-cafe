@@ -68,6 +68,12 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 **Result:** Added 90, 120, and 180 second choices to the welcome and replay screen. The timer counts down from the selected duration; Restart keeps that length, and the player can choose another length before the next shift. Published as the next GitHub version.
 
+## Morning and Midnight modes — prompt 11
+
+> Can you add a different mode for this game, now it's dark for midnight. I want a sunny light version like morning cafe. player can pick which one they want, then start the game with the right theme. everything except for color theme should be the same
+
+**Result:** Added a café mode choice on the start and replay screen. Morning mode uses a sunlit version of the same café scene and a light cream, sage, and pink palette; Midnight keeps the rainy night scene. The selected mode carries into the header, order tags, printer, cup branding, and pause screen. Orders, recipes, controls, timers, prices, and scoring are unchanged. Published as the next GitHub version.
+
 ## Assignment instructions supplied by the student
 
 The professor asked for a project folder and Git repository, an initial website prompt and commit, a GitHub push, at least nine rounds of a new prompt followed by commit and push (and at least ten prompts beyond any in-class start), a final Markdown project description, a shareable hosted URL, and an email with the URL, GitHub repository, and all prompts.
