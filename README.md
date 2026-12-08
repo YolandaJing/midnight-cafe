@@ -9,7 +9,7 @@ A browser game about running a New York café on a rainy night. Talk to customer
 Open `index.html` in a browser. There is no install step and no account is needed.
 
 1. Open the café for a 120-second shift. Choose a customer and ask what they would like, then ask what size they want.
-2. Choose a **Small**, **Regular**, or **Large** cup to match the request. Print the order tag, which lists the customer's name, drink, and size. Drag the printed tag onto the matching cup (or click the tag). The tag appears on the cup.
+2. Print the order tag, which lists the customer's name, drink, and size. Choose a matching **Small**, **Regular**, or **Large** cup below the printer. Drag the printed tag onto the cup (or click the tag). The tag appears on the cup.
 3. Follow the highlighted recipe steps. Drag coffee beans or black tea from the workbench into the labeled cup first. Each ingredient appears in the cup when dropped.
 4. Start extraction or steeping when the recipe calls for it. Stop the moving marker inside the green zone. An early or late stop ruins the cup: select **Throw away cup**, choose a fresh size, and start over.
 5. Add the remaining ingredients in order and select **Serve drink**. The register earns the listed menu price. A customer leaving costs a heart.

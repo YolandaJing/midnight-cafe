@@ -109,15 +109,15 @@ function renderConversation() {
     if (!order.askedDrink) order.askedDrink = true;
     else order.askedSize = true;
     renderOrders();
-    feedback(order.askedSize ? `${order.name} wants a ${order.size.toLowerCase()} cup. Choose that size below.` : `${order.name} named their drink. Ask for the size next.`);
+    feedback(order.askedSize ? `${order.name} wants a ${order.size.toLowerCase()} cup. Print the tag, then choose that size below.` : `${order.name} named their drink. Ask for the size next.`);
   });
-  $('#cupChoice').innerHTML = order.askedSize ? `<strong>Choose a cup for ${order.name}</strong><div class="size-buttons">${sizes.map(size => `<button class="size-btn ${game.cupSize === size ? 'chosen' : ''}" data-size="${size}">${size}</button>`).join('')}</div><small>${game.cupSize ? (game.cupSize === order.size ? 'Correct cup selected.' : 'Check the requested size before serving.') : 'Pick a size before adding ingredients.'}</small>` : '';
+  $('#cupChoice').innerHTML = order.askedSize ? `<strong>Choose a cup for ${order.name}</strong><div class="size-buttons">${sizes.map(size => `<button class="size-btn ${game.cupSize === size ? 'chosen' : ''}" data-size="${size}">${size}</button>`).join('')}</div><small>${game.cupSize ? (game.cupSize === order.size ? 'Correct cup selected.' : 'Check the requested size before serving.') : game.label ? 'Match the cup to the printed tag, then drag it onto the cup.' : 'Print the order tag above, then choose a matching cup.'}</small>` : '';
   document.querySelectorAll('[data-size]').forEach(button => button.addEventListener('click', () => {
     if (!isActive()) return;
     if (game.prep.length || game.station || game.failed || game.label?.attached) { feedback('Throw away this labeled cup before choosing another size.', true); return; }
     game.cupSize = button.dataset.size;
     renderConversation(); renderTicket(); renderRecipe(); renderCup();
-    feedback(game.cupSize === order.size ? `${game.cupSize} cup ready. Print and stick the order tag next.` : `${game.cupSize} cup selected. Check what ${order.name} requested.`, game.cupSize !== order.size);
+    feedback(game.cupSize === order.size ? `${game.cupSize} cup ready. ${game.label ? 'Drag its printed tag onto the cup.' : 'Print and stick the order tag.'}` : `${game.cupSize} cup selected. Check what ${order.name} requested.`, game.cupSize !== order.size);
   }));
 }
 
@@ -125,7 +125,9 @@ function renderTicket() {
   const order = selectedOrder();
   const ready = isActive() && Boolean(order?.askedSize);
   $('#printBtn').disabled = !ready || Boolean(game.label);
-  $('#labelHint').textContent = !order || !order.askedSize ? 'Ask the customer for their drink and size first.' : !game.label ? 'Print a tag with the customer, drink, and size.' : game.label.attached ? 'Tag attached to the cup. Make the drink.' : !game.cupSize ? 'Printed! Choose the requested cup, then stick on the tag.' : 'Drag the printed tag onto the cup, or click the tag to stick it on.';
+  $('#labelStation').dataset.state = !order?.askedSize ? 'waiting' : !game.label ? 'ready' : game.label.attached ? 'attached' : 'printed';
+  $('#printerDisplay').textContent = !order?.askedSize ? 'WAITING FOR ORDER' : !game.label ? `${order.name.toUpperCase()} / ${order.size.toUpperCase()}` : game.label.attached ? 'TAG ON CUP' : 'TAG PRINTED';
+  $('#labelHint').textContent = !order || !order.askedSize ? 'Ask the customer for their drink and size first.' : !game.label ? 'Print the tag, then choose a cup below.' : game.label.attached ? 'Tag attached to the cup. Make the drink.' : !game.cupSize ? 'Choose the requested cup below, then drag the tag onto it.' : 'Drag the printed tag onto the cup, or click the tag to stick it on.';
   $('#ticketTray').innerHTML = game.label ? game.label.attached ? '<span class="label-done">✓ Tag on cup</span>' : `<button id="printedTicket" class="printed-ticket" ${isActive() ? '' : 'disabled'} aria-label="Drag or click to stick ${game.label.name}'s order tag onto the cup"><span class="ticket-kicker">MIDNIGHT CAFÉ · ORDER TAG</span><strong>${game.label.name}</strong><span>${game.label.size} · ${game.label.drink}</span><small>DRAG TO CUP ↗</small></button>` : '';
   const ticket = $('#printedTicket');
   if (!ticket) return;
@@ -181,7 +183,7 @@ function printLabel() {
   const order = selectedOrder();
   if (!isActive() || !order?.askedSize || game.label) return;
   game.label = { orderId: order.id, name: order.name, size: order.size, drink: recipes[order.recipe].name, attached: false };
-  feedback(`Printed ${order.name}'s ${order.size.toLowerCase()} ${game.label.drink} tag. Stick it on the cup.`);
+  feedback(`Printed ${order.name}'s ${order.size.toLowerCase()} ${game.label.drink} tag. Choose the matching cup and stick it on.`);
   tone(610, .08);
   renderTicket(); renderCup();
 }
@@ -227,7 +229,7 @@ function renderCup() {
   $('#cupSticker').innerHTML = game.label?.attached ? `<span class="sticker-name">${game.label.name}</span><span class="sticker-size">${game.label.size.toUpperCase()}</span><span class="sticker-drink">${game.label.drink}</span>` : '';
   $('#drinkName').textContent = game.failed ? 'This drink is ruined.' : recipe ? `${game.cupSize ? game.cupSize + ' ' : ''}${recipe.name}` : 'A clean cup, ready to go.';
   let stage = 'Ask the customer what they want.';
-  if (recipe) stage = !selectedOrder().askedSize ? 'Ask the customer what size they want.' : !game.cupSize ? 'Choose a cup size before preparing the drink.' : !game.label ? 'Print the order tag, then stick it on the cup.' : !game.label.attached ? 'Stick the printed order tag on the cup.' : !steps.length ? 'Labeled cup. Start with the first ingredient below.' : steps.length === recipe.steps.length ? 'Ready to serve. Check the order, then hand it over.' : `Next: ${recipe.steps[steps.length] || 'check the recipe'}.`;
+  if (recipe) stage = !selectedOrder().askedSize ? 'Ask the customer what size they want.' : !game.label ? 'Print the order tag, then choose a cup.' : !game.cupSize ? 'Choose a cup to match the printed tag.' : !game.label.attached ? 'Stick the printed order tag on the cup.' : !steps.length ? 'Labeled cup. Start with the first ingredient below.' : steps.length === recipe.steps.length ? 'Ready to serve. Check the order, then hand it over.' : `Next: ${recipe.steps[steps.length] || 'check the recipe'}.`;
   if (game.station) stage = `${game.station.kind === 'Extract' ? 'Extracting the espresso' : 'Steeping the black tea'}… stop the marker in the green zone.`;
   if (game.failed) stage = `Failed ${game.failed === 'Steep' ? 'steeping' : 'extraction'}. Throw away this cup and choose a fresh one.`;
   $('#drinkStage').textContent = stage;
@@ -297,7 +299,7 @@ function clearCup() {
   const hadCup = Boolean(game.cupSize);
   if (hadCup) game.discarded++;
   resetCup();
-  feedback(hadCup ? 'Cup thrown away. Choose a fresh cup and print a new tag.' : 'Printed tag discarded. Print a new one for this order.');
+  feedback(hadCup ? 'Cup thrown away. Print a new tag and choose a fresh cup.' : 'Printed tag discarded. Print a new one for this order.');
   renderConversation(); renderTicket(); renderRecipe(); renderCup();
 }
 
@@ -369,7 +371,7 @@ function startShift() {
   Object.assign(game, { running: true, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, label: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: performance.now() });
   $('#overlay').classList.add('hidden');
   renderPauseControls();
-  feedback('The doors are open. Ask for the order, choose a cup, then print its tag.');
+  feedback('The doors are open. Ask for the order, print its tag, then choose a cup.');
   renderIngredients(); renderOrders(); renderStats(); spawnOrder();
   game.frame = requestAnimationFrame(tick);
 }
@@ -403,7 +405,7 @@ function finishShift() {
   $('#overlayEyebrow').textContent = game.hearts ? 'SHIFT COMPLETE' : 'CAFÉ CLOSED EARLY';
   $('#overlayTitle').innerHTML = game.hearts ? 'Nice work,<br>barista.' : 'What a night.';
   $('#overlayText').textContent = `You served ${game.served} drink${game.served === 1 ? '' : 's'} and earned ${money(game.earned)}. ${game.discarded} cup${game.discarded === 1 ? '' : 's'} discarded. ${game.missed ? `${game.missed} customer${game.missed === 1 ? '' : 's'} left before being served.` : 'Every customer stayed for their drink.'}`;
-  $('#overlayHow').innerHTML = '<strong>Next shift</strong><br>Ask for the drink and size, choose the cup, then print and attach its order tag before making the drink.';
+  $('#overlayHow').innerHTML = '<strong>Next shift</strong><br>Ask for the drink and size, print its order tag, choose the cup, then attach the tag before making the drink.';
   $('#startBtn').textContent = 'Play another shift';
   $('#overlayBest').textContent = `Best earnings: ${money(best)}`;
   $('#overlay').classList.remove('hidden');

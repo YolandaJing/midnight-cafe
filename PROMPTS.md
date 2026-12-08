@@ -50,6 +50,12 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 **Result:** The initial native drag correction did not attach the tag in the live browser. Replaced the tag interaction with a pointer drag that follows the mouse or finger and checks the cup when released. Clicking the tag remains available. Published the correction as another GitHub version.
 
+## Visual order tag printer — prompt 8
+
+> Can you move the WordAttack printer above the truth a cup for Jamie? Like choose a cough for the customer so it make more sense. And another thing is that I would like the WordAttack printer to be more visualized instead of like just the box. Can you try to do that?
+
+**Result:** Moved the order tag printer above the customer cup choice. It now looks like a compact counter printer with a status display, illuminated ready light, print button, paper slot, and tag feeding out below. The prompts and instructions follow the print, choose cup, attach tag sequence. Published as the next GitHub version.
+
 ## Assignment instructions supplied by the student
 
 The professor asked for a project folder and Git repository, an initial website prompt and commit, a GitHub push, at least nine rounds of a new prompt followed by commit and push (and at least ten prompts beyond any in-class start), a final Markdown project description, a shareable hosted URL, and an email with the URL, GitHub repository, and all prompts.

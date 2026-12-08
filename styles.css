@@ -36,14 +36,31 @@
 .recipe-category{margin:10px 0 2px;color:#795347;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
 
 /* Order tag printer and the sticker on the cup. */
-.label-station{margin:13px 0 17px;padding:12px;border:1px solid #b9baa0;border-radius:10px;background:#edf0e5;color:#4b513f}
-.label-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.label-station{margin:13px 0 14px;padding:12px 13px 10px;border:1px solid #c9b7a4;border-radius:12px;background:linear-gradient(145deg,#eee6d9,#e6ddcf);color:#4b3c33}
+.label-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .label-head strong{font-size:.85rem}
-.label-head span{font-size:.57rem;letter-spacing:.1em;color:#7c896c;font-weight:850}
-.label-station p{margin:6px 0 9px;font-size:.72rem;line-height:1.35;color:#63715b}
-.print-btn{border:1px solid #6d845d;border-radius:6px;background:#627d59;color:#fff;padding:8px 12px;font-weight:850;font-size:.76rem}
-.print-btn:disabled{background:#cbd4c3;color:#687962;cursor:not-allowed}
-.ticket-tray:not(:empty){margin-top:9px}
+.label-head span{font-size:.57rem;letter-spacing:.12em;color:#968276;font-weight:850}
+.label-station p{margin:9px 2px 0;font-size:.72rem;line-height:1.4;color:#68594b}
+.printer-machine{position:relative;z-index:2;width:100%;border:1px solid #705b50;border-radius:14px 14px 8px 8px;background:linear-gradient(160deg,#66564d,#443b37 65%,#382e2b);box-shadow:inset 2px 2px 0 #ffffff27,inset -3px -3px 0 #2119164d,0 6px 0 #6f5c50,0 11px 14px #47322742;overflow:hidden}
+.printer-lid{height:35px;display:flex;justify-content:space-between;align-items:center;padding:5px 14px;border-bottom:2px solid #302825;background:linear-gradient(165deg,#786a60,#554944);box-shadow:inset 0 2px 0 #ffffff2b}
+.printer-logo{color:#e9d9c8;font-size:.53rem;letter-spacing:.13em;line-height:1.03;font-weight:900;text-shadow:0 1px 2px #251c19}
+.printer-light{width:10px;height:10px;border:2px solid #372d29;border-radius:50%;background:#927a6b;box-shadow:0 0 0 2px #bfa99733}
+.label-station[data-state="ready"] .printer-light{background:#b9d481;box-shadow:0 0 8px #b9d481}
+.label-station[data-state="printed"] .printer-light{background:#ecb1a5;box-shadow:0 0 8px #ecb1a5}
+.label-station[data-state="attached"] .printer-light{background:#b9d481;box-shadow:0 0 8px #b9d481}
+.printer-front{display:flex;align-items:center;gap:10px;padding:13px 14px 12px}
+.printer-display{flex:1;min-width:0;min-height:44px;padding:6px 9px;border:2px solid #2c322a;border-radius:4px;background:linear-gradient(#c0d2ac,#aebf9a);box-shadow:inset 0 2px 4px #48503b6b;color:#3b4d34;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.printer-display span{display:block;font-size:.5rem;letter-spacing:.1em;font-weight:800;opacity:.75}
+.printer-display strong{display:block;font-size:.68rem;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.print-btn{flex:none;min-height:43px;border:1px solid #422d2b;border-radius:5px;background:linear-gradient(#bc8a7e,#935e58);box-shadow:inset 0 1px 0 #f4c7b663,0 2px 0 #322521;color:#fff9ed;padding:7px 11px;font-weight:850;font-size:.72rem}
+.print-btn:hover:not(:disabled){background:linear-gradient(#ce9c8f,#a96761)}
+.print-btn:disabled{background:linear-gradient(#8d8176,#70665d);color:#ddd3c6;opacity:1;box-shadow:inset 0 1px 0 #e3d3c235}
+.printer-slot{height:17px;margin:0 12px 8px;border:1px solid #a08b7e;border-radius:3px;background:linear-gradient(#322825,#211b19 55%,#6d5a50);box-shadow:inset 0 3px 5px #0e0b0b}
+.printer-slot span{display:block;width:70%;height:3px;margin:7px auto 0;background:#b9a99a1f;border-radius:8px}
+.ticket-tray:not(:empty){position:relative;z-index:1;display:flex;justify-content:center;margin:-1px 0 3px;min-height:35px}
+.ticket-tray .printed-ticket{animation:ticket-feed .3s ease-out both}
+@keyframes ticket-feed{from{opacity:0;transform:translateY(-12px) rotate(-1deg)}to{opacity:1;transform:translateY(0) rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){.ticket-tray .printed-ticket{animation:none}}
 .printed-ticket{display:flex;flex-direction:column;gap:3px;width:min(240px,100%);padding:10px 12px;border:1px dashed #9d8574;border-radius:3px;background:repeating-linear-gradient(90deg,#fffdf7 0 15px,#faf6ed 15px 16px);box-shadow:1px 3px 7px #56483d30;color:#42352d;text-align:left;cursor:grab;transform:rotate(-1deg)}
 .printed-ticket:active{cursor:grabbing}
 .printed-ticket{touch-action:none;user-select:none}
@@ -55,6 +72,7 @@
 .printed-ticket span:not(.ticket-kicker){font-size:.75rem}
 .printed-ticket small{border-top:1px dashed #b8a394;padding-top:4px;color:#647d5c;font-size:.61rem;font-weight:900;letter-spacing:.07em}
 .label-done{display:inline-block;padding:7px 10px;border-radius:6px;background:#d6e5cf;color:#365b39;font-size:.75rem;font-weight:850}
+@media(max-width:520px){.printer-front{gap:7px;padding:10px}.print-btn{font-size:.65rem;padding:7px}.printer-display strong{font-size:.58rem}}
 .cup-sticker{display:none;position:absolute;z-index:5;top:42%;left:7px;right:7px;min-height:39px;padding:3px 4px;border-radius:3px;background:#fff9e9;color:#41332d;box-shadow:0 2px 5px #271d1a66;text-align:left;line-height:1.05;transform:rotate(-3deg)}
 .vessel.labeled .cup-sticker{display:block}
 .vessel.labeled .vessel-label{display:none}

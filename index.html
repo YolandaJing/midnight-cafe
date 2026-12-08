@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#2a211e">
   <meta name="description" content="Run a cozy New York café after dark. Prepare specific drinks, time each extraction, and serve your customers.">
   <title>Midnight Café — the night shift</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <div class="shell">
@@ -22,15 +22,24 @@
           <div class="drink-visual" id="dropZone" aria-label="Drop ingredients or the printed order tag onto the cup"><div id="vessel" class="vessel empty"><div class="drink-liquid"></div><div class="drink-foam"></div><div class="drink-ice"></div><div id="cupContents" class="cup-contents" aria-hidden="true"></div><div class="vessel-label" id="vesselLabel">MIDNIGHT<br>CAFÉ</div><div class="cup-sticker" id="cupSticker"></div></div><div class="cup-shadow"></div><span class="drop-hint">DROP ONTO CUP</span></div>
           <div class="counter-copy"><div class="overline">YOUR COUNTER</div><h2 id="drinkName">A clean cup, ready to go.</h2><p id="drinkStage">Choose an order to see the drink you are making.</p><div id="prepChips" class="prep-chips"></div></div>
         </div>
-        <div class="overlay" id="overlay"><div class="overlay-card"><span class="overlay-eyebrow" id="overlayEyebrow">THE NIGHT SHIFT</span><h1 id="overlayTitle">Welcome to<br>Midnight Café</h1><p id="overlayText">A rainy night in New York. A few customers wander in. Your job is to make their drinks well and keep the line moving.</p><div id="overlayHow" class="how-to"><strong>How to play</strong><br>Ask for the drink and size. Choose a cup, print its order tag, and drag the tag onto the cup. Then drag ingredients in or use keys 1–9. Stop extraction or steeping in the green zone. Pause or restart any time.</div><button id="startBtn" class="primary wide">Open the café</button><div id="overlayBest" class="best-score">Best earnings: $0.00</div></div></div>
+        <div class="overlay" id="overlay"><div class="overlay-card"><span class="overlay-eyebrow" id="overlayEyebrow">THE NIGHT SHIFT</span><h1 id="overlayTitle">Welcome to<br>Midnight Café</h1><p id="overlayText">A rainy night in New York. A few customers wander in. Your job is to make their drinks well and keep the line moving.</p><div id="overlayHow" class="how-to"><strong>How to play</strong><br>Ask for the drink and size. Print the order tag, choose a matching cup, and drag the tag onto it. Then drag ingredients in or use keys 1–9. Stop extraction or steeping in the green zone. Pause or restart any time.</div><button id="startBtn" class="primary wide">Open the café</button><div id="overlayBest" class="best-score">Best earnings: $0.00</div></div></div>
       </section>
       <section class="workspace" aria-label="Game controls">
         <div class="stats"><div><span>SHIFT</span><strong id="time">120s</strong></div><div><span>EARNED</span><strong id="score">$0.00</strong></div><div><span>HEARTS</span><strong id="hearts" class="hearts">♥ ♥ ♥</strong></div></div>
         <div class="section-head"><h2>Orders</h2><span id="queueCount">0 waiting</span></div>
         <div id="orders" class="orders"><p class="empty-orders">The café opens when you start your shift.</p></div>
         <div class="conversation" id="conversation"><p>Open the café to greet your first customer.</p></div>
+        <div class="label-station" id="labelStation" data-state="waiting" aria-label="Order tag printer">
+          <div class="label-head"><strong>Order tag printer</strong><span>COUNTER · 01</span></div>
+          <div class="printer-machine">
+            <div class="printer-lid" aria-hidden="true"><span class="printer-logo">MIDNIGHT<br>CAFÉ</span><span class="printer-light"></span></div>
+            <div class="printer-front"><div class="printer-display"><span>ORDER LABEL</span><strong id="printerDisplay">WAITING FOR ORDER</strong></div><button id="printBtn" class="print-btn" disabled>Print order tag</button></div>
+            <div class="printer-slot" aria-hidden="true"><span></span></div>
+          </div>
+          <div id="ticketTray" class="ticket-tray"></div>
+          <p id="labelHint">Ask the customer for their drink and size first.</p>
+        </div>
         <div class="cup-choice" id="cupChoice"></div>
-        <div class="label-station" aria-label="Order tag printer"><div class="label-head"><strong>Order tag printer</strong><span>PRINT · STICK · MAKE</span></div><p id="labelHint">Ask the customer for their drink and size first.</p><button id="printBtn" class="print-btn" disabled>Print order tag</button><div id="ticketTray" class="ticket-tray"></div></div>
         <div class="section-head recipe-head"><h2>Current recipe</h2><span>Follow each step in order</span></div>
         <div id="currentRecipe" class="current-recipe"><p>Select a customer to see their recipe.</p></div>
         <div class="section-head ingredients-head"><h2>Ingredients</h2><span>Drag to cup · keys 1–9</span></div>
@@ -43,6 +52,6 @@
     </main>
   </div>
   <div class="pause-screen hidden" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><div class="pause-card"><span class="overlay-eyebrow">TAKE A BREATHER</span><h2 id="pauseTitle">Shift paused</h2><p>The clock, customers, and preparation timer are stopped.</p><div class="pause-actions"><button id="resumeBtn" class="primary">Resume shift</button><button id="restartPausedBtn" class="secondary">Restart shift</button></div></div></div>
-  <script src="game.js?v=8"></script>
+  <script src="game.js?v=9"></script>
 </body>
 </html>
