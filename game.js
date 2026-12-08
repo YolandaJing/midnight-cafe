@@ -28,7 +28,7 @@ const $ = selector => document.querySelector(selector);
 const SHIFT_LENGTH = 120;
 const STATION_DURATION = 3.3;
 const SWEET_SPOT = [1.62, 2.51];
-const game = { running: false, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: 0, muted: true, frame: 0 };
+const game = { running: false, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, label: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: 0, muted: true, frame: 0 };
 let best = 0;
 try { best = Number(localStorage.getItem('midnight-cafe-best-earnings') || 0); } catch {}
 
@@ -56,7 +56,7 @@ function feedback(message, error = false) {
 
 function selectedOrder() { return game.orders.find(order => order.id === game.selected) || game.orders[0]; }
 function selectedRecipe() { const order = selectedOrder(); return order?.askedDrink ? recipes[order.recipe] : null; }
-function resetCup() { game.prep = []; game.cupSize = null; game.failed = null; game.station = null; }
+function resetCup() { game.prep = []; game.cupSize = null; game.label = null; game.failed = null; game.station = null; }
 function isActive() { return game.running && !game.paused; }
 
 function renderStats() {
@@ -69,7 +69,7 @@ function renderStats() {
 function renderOrders() {
   if (!game.orders.length) {
     $('#orders').innerHTML = `<p class="empty-orders">${game.running ? 'A customer will be here soon…' : 'The café opens when you start your shift.'}</p>`;
-    renderConversation(); renderRecipe(); renderCup(); return;
+    renderConversation(); renderTicket(); renderRecipe(); renderCup(); return;
   }
   $('#orders').innerHTML = game.orders.map(order => {
     const percent = Math.max(0, order.patience / order.maxPatience * 100);
@@ -87,7 +87,7 @@ function renderOrders() {
     renderOrders();
     feedback(`Talk to ${selectedOrder().name} to learn their order.`);
   }));
-  renderConversation(); renderRecipe(); renderCup();
+  renderConversation(); renderTicket(); renderRecipe(); renderCup();
 }
 
 function renderConversation() {
@@ -114,11 +114,47 @@ function renderConversation() {
   $('#cupChoice').innerHTML = order.askedSize ? `<strong>Choose a cup for ${order.name}</strong><div class="size-buttons">${sizes.map(size => `<button class="size-btn ${game.cupSize === size ? 'chosen' : ''}" data-size="${size}">${size}</button>`).join('')}</div><small>${game.cupSize ? (game.cupSize === order.size ? 'Correct cup selected.' : 'Check the requested size before serving.') : 'Pick a size before adding ingredients.'}</small>` : '';
   document.querySelectorAll('[data-size]').forEach(button => button.addEventListener('click', () => {
     if (!isActive()) return;
-    if (game.prep.length || game.station || game.failed) { feedback('Throw away this cup before choosing another size.', true); return; }
+    if (game.prep.length || game.station || game.failed || game.label?.attached) { feedback('Throw away this labeled cup before choosing another size.', true); return; }
     game.cupSize = button.dataset.size;
-    renderConversation(); renderRecipe(); renderCup();
-    feedback(game.cupSize === order.size ? `${game.cupSize} cup ready. Start the recipe.` : `${game.cupSize} cup selected. Check what ${order.name} requested.`, game.cupSize !== order.size);
+    renderConversation(); renderTicket(); renderRecipe(); renderCup();
+    feedback(game.cupSize === order.size ? `${game.cupSize} cup ready. Print and stick the order tag next.` : `${game.cupSize} cup selected. Check what ${order.name} requested.`, game.cupSize !== order.size);
   }));
+}
+
+function renderTicket() {
+  const order = selectedOrder();
+  const ready = isActive() && Boolean(order?.askedSize);
+  $('#printBtn').disabled = !ready || Boolean(game.label);
+  $('#labelHint').textContent = !order || !order.askedSize ? 'Ask the customer for their drink and size first.' : !game.label ? 'Print a tag with the customer, drink, and size.' : game.label.attached ? 'Tag attached to the cup. Make the drink.' : !game.cupSize ? 'Printed! Choose the requested cup, then stick on the tag.' : 'Drag the printed tag onto the cup, or click the tag to stick it on.';
+  $('#ticketTray').innerHTML = game.label ? game.label.attached ? '<span class="label-done">✓ Tag on cup</span>' : `<button id="printedTicket" class="printed-ticket" draggable="${isActive()}" ${isActive() ? '' : 'disabled'} aria-label="Drag or click to stick ${game.label.name}'s order tag onto the cup"><span class="ticket-kicker">MIDNIGHT CAFÉ · ORDER TAG</span><strong>${game.label.name}</strong><span>${game.label.size} · ${game.label.drink}</span><small>DRAG TO CUP ↗</small></button>` : '';
+  $('#printedTicket')?.addEventListener('dragstart', event => {
+    if (!isActive()) { event.preventDefault(); return; }
+    event.dataTransfer.setData('text/plain', `ticket:${game.label.orderId}`);
+    event.dataTransfer.effectAllowed = 'move';
+    $('#dropZone').classList.add('drag-ready');
+  });
+  $('#printedTicket')?.addEventListener('dragend', () => $('#dropZone').classList.remove('drag-ready', 'drag-over'));
+  $('#printedTicket')?.addEventListener('click', attachLabel);
+}
+
+function printLabel() {
+  const order = selectedOrder();
+  if (!isActive() || !order?.askedSize || game.label) return;
+  game.label = { orderId: order.id, name: order.name, size: order.size, drink: recipes[order.recipe].name, attached: false };
+  feedback(`Printed ${order.name}'s ${order.size.toLowerCase()} ${game.label.drink} tag. Stick it on the cup.`);
+  tone(610, .08);
+  renderTicket(); renderCup();
+}
+
+function attachLabel() {
+  const order = selectedOrder();
+  if (!isActive() || !game.label || game.label.attached || game.label.orderId !== order?.id) return;
+  if (!game.cupSize) { feedback('Choose a cup before attaching the tag.', true); return; }
+  if (game.cupSize !== order.size) { feedback(`This tag says ${order.size}. Choose the correct cup size first.`, true); return; }
+  game.label.attached = true;
+  feedback(`${order.name}'s order tag is on the cup. Now make the drink.`);
+  tone(760, .08);
+  renderTicket(); renderRecipe(); renderCup();
 }
 
 function updateOrderTimers() {
@@ -146,11 +182,12 @@ function renderCup() {
   const steps = game.prep;
   const baseReady = steps.includes('Extract') || steps.includes('Steep');
   const milked = steps.includes('Oat milk') || steps.includes('Whole milk');
-  vessel.className = `vessel ${recipe?.type || 'empty'} ${game.cupSize?.toLowerCase() || 'regular'} ${baseReady ? 'has-liquid' : ''} ${milked ? 'milked' : ''} ${steps.includes('Ice') ? 'iced' : ''} ${game.failed ? 'failed' : ''}`;
+  vessel.className = `vessel ${recipe?.type || 'empty'} ${game.cupSize?.toLowerCase() || 'regular'} ${baseReady ? 'has-liquid' : ''} ${milked ? 'milked' : ''} ${steps.includes('Ice') ? 'iced' : ''} ${game.failed ? 'failed' : ''} ${game.label?.attached ? 'labeled' : ''}`;
   $('#vesselLabel').innerHTML = game.failed ? 'FAILED<br>DRINK' : recipe ? recipe.short.toUpperCase().replace(' ', '<br>') : 'MIDNIGHT<br>CAFÉ';
+  $('#cupSticker').innerHTML = game.label?.attached ? `<span class="sticker-name">${game.label.name}</span><span class="sticker-size">${game.label.size.toUpperCase()}</span><span class="sticker-drink">${game.label.drink}</span>` : '';
   $('#drinkName').textContent = game.failed ? 'This drink is ruined.' : recipe ? `${game.cupSize ? game.cupSize + ' ' : ''}${recipe.name}` : 'A clean cup, ready to go.';
   let stage = 'Ask the customer what they want.';
-  if (recipe) stage = !selectedOrder().askedSize ? 'Ask the customer what size they want.' : !game.cupSize ? 'Choose a cup size before preparing the drink.' : !steps.length ? 'Empty cup. Start with the first ingredient below.' : steps.length === recipe.steps.length ? 'Ready to serve. Check the order, then hand it over.' : `Next: ${recipe.steps[steps.length] || 'check the recipe'}.`;
+  if (recipe) stage = !selectedOrder().askedSize ? 'Ask the customer what size they want.' : !game.cupSize ? 'Choose a cup size before preparing the drink.' : !game.label ? 'Print the order tag, then stick it on the cup.' : !game.label.attached ? 'Stick the printed order tag on the cup.' : !steps.length ? 'Labeled cup. Start with the first ingredient below.' : steps.length === recipe.steps.length ? 'Ready to serve. Check the order, then hand it over.' : `Next: ${recipe.steps[steps.length] || 'check the recipe'}.`;
   if (game.station) stage = `${game.station.kind === 'Extract' ? 'Extracting the espresso' : 'Steeping the black tea'}… stop the marker in the green zone.`;
   if (game.failed) stage = `Failed ${game.failed === 'Steep' ? 'steeping' : 'extraction'}. Throw away this cup and choose a fresh one.`;
   $('#drinkStage').textContent = stage;
@@ -159,8 +196,8 @@ function renderCup() {
     const item = ingredients.find(ingredient => ingredient.name === step);
     return `<span class="cup-item" style="--x:${item.x};--y:${item.y}" title="${step}"></span>`;
   }).join('');
-  $('#clearBtn').disabled = !isActive() || (!game.cupSize && !steps.length && !game.station && !game.failed);
-  $('#serveBtn').disabled = !isActive() || !recipe || !steps.length || Boolean(game.station) || Boolean(game.failed);
+  $('#clearBtn').disabled = !isActive() || (!game.cupSize && !game.label && !steps.length && !game.station && !game.failed);
+  $('#serveBtn').disabled = !isActive() || !recipe || !steps.length || !game.label?.attached || Boolean(game.station) || Boolean(game.failed);
 }
 
 function renderStation() {
@@ -168,9 +205,9 @@ function renderStation() {
   const next = recipe?.steps[game.prep.length];
   const kind = recipe?.type === 'tea' ? 'Steep' : 'Extract';
   $('#stationTitle').textContent = kind === 'Steep' ? 'Tea steeping station' : 'Espresso extraction station';
-  $('#stationHint').textContent = game.failed ? `Failed ${game.failed === 'Steep' ? 'steeping' : 'extraction'}. Throw away the cup.` : game.station ? 'Stop when the marker enters green.' : !recipe ? 'Ask the customer for their drink.' : !game.cupSize ? 'Choose the cup size first.' : next === kind ? 'Ready: press start, then stop in green.' : next === undefined ? 'Recipe ready. Serve the drink.' : `Next station step: ${kind.toLowerCase()} after the first ingredient.`;
+  $('#stationHint').textContent = game.failed ? `Failed ${game.failed === 'Steep' ? 'steeping' : 'extraction'}. Throw away the cup.` : game.station ? 'Stop when the marker enters green.' : !recipe ? 'Ask the customer for their drink.' : !game.cupSize ? 'Choose the cup size first.' : !game.label?.attached ? 'Print and attach the order tag first.' : next === kind ? 'Ready: press start, then stop in green.' : next === undefined ? 'Recipe ready. Serve the drink.' : `Next station step: ${kind.toLowerCase()} after the first ingredient.`;
   $('#stationBtn').textContent = game.station ? `Stop ${kind.toLowerCase()}` : `Start ${kind === 'Steep' ? 'steeping' : 'extraction'}`;
-  $('#stationBtn').disabled = !isActive() || Boolean(game.failed) || (!game.station && (next !== kind || !game.cupSize));
+  $('#stationBtn').disabled = !isActive() || Boolean(game.failed) || (!game.station && (next !== kind || !game.cupSize || !game.label?.attached));
   if (!game.station) $('#meterMarker').style.left = '0%';
 }
 
@@ -178,6 +215,7 @@ function addIngredient(name) {
   if (!isActive() || !selectedRecipe()) return;
   if (game.failed) { feedback('That drink is ruined. Throw away the cup first.', true); return; }
   if (!selectedOrder().askedSize || !game.cupSize) { feedback('Ask for the size and choose a cup first.', true); return; }
+  if (!game.label?.attached) { feedback('Print the order tag and stick it on the cup first.', true); return; }
   if (game.station) { feedback('Stop the station before adding another ingredient.', true); return; }
   if (game.prep.length >= 7) { feedback('The cup is full. Clear it and try again.', true); return; }
   game.prep.push(name);
@@ -208,23 +246,25 @@ function stationAction() {
   if (game.station) { finishStation(); return; }
   const recipe = selectedRecipe();
   const next = recipe?.steps[game.prep.length];
-  if (game.failed || !game.cupSize || (next !== 'Extract' && next !== 'Steep')) return;
+  if (game.failed || !game.cupSize || !game.label?.attached || (next !== 'Extract' && next !== 'Steep')) return;
   game.station = { kind: next, elapsed: 0 };
   feedback(`Timing ${next === 'Steep' ? 'the tea' : 'the espresso'}… stop in green.`);
   renderStation(); renderCup();
 }
 
 function clearCup() {
-  if (!isActive() || (!game.cupSize && !game.prep.length && !game.failed)) return;
-  game.discarded++;
+  if (!isActive() || (!game.cupSize && !game.label && !game.prep.length && !game.failed)) return;
+  const hadCup = Boolean(game.cupSize);
+  if (hadCup) game.discarded++;
   resetCup();
-  feedback('Cup thrown away. Choose a fresh cup in the requested size.');
-  renderConversation(); renderRecipe(); renderCup();
+  feedback(hadCup ? 'Cup thrown away. Choose a fresh cup and print a new tag.' : 'Printed tag discarded. Print a new one for this order.');
+  renderConversation(); renderTicket(); renderRecipe(); renderCup();
 }
 
 function serve() {
   const order = selectedOrder();
   if (!isActive() || !order || !game.prep.length || game.station || game.failed) return;
+  if (!game.label?.attached || game.label.orderId !== order.id) { feedback('Stick the printed order tag on the cup before serving.', true); return; }
   const recipe = recipes[order.recipe];
   if (game.prep.join('|') !== recipe.steps.join('|') || game.cupSize !== order.size) {
     feedback(`That isn't the requested ${order.size.toLowerCase()} ${recipe.name}. Throw away the cup and try again.`, true);
@@ -286,10 +326,10 @@ function tick(now) {
 
 function startShift() {
   cancelAnimationFrame(game.frame);
-  Object.assign(game, { running: true, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: performance.now() });
+  Object.assign(game, { running: true, paused: false, time: SHIFT_LENGTH, earned: 0, hearts: 3, served: 0, missed: 0, discarded: 0, orders: [], selected: null, cupSize: null, label: null, prep: [], failed: null, station: null, nextId: 1, elapsed: 0, nextArrival: 17, lastFrame: performance.now() });
   $('#overlay').classList.add('hidden');
   renderPauseControls();
-  feedback('The doors are open. Pick an order, then follow its recipe.');
+  feedback('The doors are open. Ask for the order, choose a cup, then print its tag.');
   renderIngredients(); renderOrders(); renderStats(); spawnOrder();
   game.frame = requestAnimationFrame(tick);
 }
@@ -299,7 +339,7 @@ function renderPauseControls() {
   $('#pauseBtn').disabled = !game.running;
   $('#pauseBtn').textContent = game.paused ? 'Resume' : 'Pause';
   $('#restartBtn').disabled = !game.running;
-  renderIngredients(); renderRecipe(); renderCup();
+  renderIngredients(); renderTicket(); renderRecipe(); renderCup();
 }
 
 function togglePause() {
@@ -323,7 +363,7 @@ function finishShift() {
   $('#overlayEyebrow').textContent = game.hearts ? 'SHIFT COMPLETE' : 'CAFÉ CLOSED EARLY';
   $('#overlayTitle').innerHTML = game.hearts ? 'Nice work,<br>barista.' : 'What a night.';
   $('#overlayText').textContent = `You served ${game.served} drink${game.served === 1 ? '' : 's'} and earned ${money(game.earned)}. ${game.discarded} cup${game.discarded === 1 ? '' : 's'} discarded. ${game.missed ? `${game.missed} customer${game.missed === 1 ? '' : 's'} left before being served.` : 'Every customer stayed for their drink.'}`;
-  $('#overlayHow').innerHTML = '<strong>Next shift</strong><br>Ask each customer for their drink and size. Choose the correct cup and keep the timing in green.';
+  $('#overlayHow').innerHTML = '<strong>Next shift</strong><br>Ask for the drink and size, choose the cup, then print and attach its order tag before making the drink.';
   $('#startBtn').textContent = 'Play another shift';
   $('#overlayBest').textContent = `Best earnings: ${money(best)}`;
   $('#overlay').classList.remove('hidden');
@@ -361,7 +401,8 @@ $('#dropZone').addEventListener('drop', event => {
   $('#dropZone').classList.remove('drag-over', 'drag-ready');
   if (!isActive()) return;
   const name = event.dataTransfer.getData('text/plain');
-  if (ingredients.some(item => item.name === name)) addIngredient(name);
+  if (name === `ticket:${game.label?.orderId}`) attachLabel();
+  else if (ingredients.some(item => item.name === name)) addIngredient(name);
 });
 
 const recipeCard = recipe => `<div class="recipe-row"><strong>${recipe.name}</strong><p>${recipe.details}</p><div class="recipe-prices">Small ${money(recipe.prices[0])} · Regular ${money(recipe.prices[1])} · Large ${money(recipe.prices[2])}</div><ol>${recipe.steps.map(step => `<li>${step === 'Extract' ? 'Extract espresso: start, then stop the marker in green. An early or late stop ruins the cup.' : step === 'Steep' ? 'Steep black tea: start, then stop the marker in green. An early or late stop ruins the cup.' : 'Add ' + step.toLowerCase() + '.'}</li>`).join('')}</ol></div>`;
@@ -369,6 +410,7 @@ const coffeeRecipes = recipes.filter(recipe => recipe.type !== 'tea');
 document.querySelector('.recipe-book summary span').textContent = `${recipes.length} drinks`;
 $('#recipeList').innerHTML = `<h3 class="recipe-category">Coffee · ${coffeeRecipes.length} drinks</h3>${coffeeRecipes.map(recipeCard).join('')}<h3 class="recipe-category">Tea</h3>${recipes.filter(recipe => recipe.type === 'tea').map(recipeCard).join('')}`;
 $('#soundBtn').addEventListener('click', () => { game.muted = !game.muted; $('#soundBtn').textContent = game.muted ? 'Sound off' : 'Sound on'; $('#soundBtn').setAttribute('aria-label', game.muted ? 'Turn sound on' : 'Turn sound off'); tone(); });
+$('#printBtn').addEventListener('click', printLabel);
 $('#startBtn').addEventListener('click', startShift);
 $('#pauseBtn').addEventListener('click', togglePause);
 $('#resumeBtn').addEventListener('click', togglePause);
@@ -381,6 +423,7 @@ document.addEventListener('keydown', event => {
   if (event.target.matches('input,textarea,summary')) return;
   if (game.running && event.key.toLowerCase() === 'p') { event.preventDefault(); togglePause(); return; }
   if (!isActive()) return;
+  if (event.key.toLowerCase() === 'l') { event.preventDefault(); game.label ? attachLabel() : printLabel(); return; }
   const index = Number(event.key) - 1;
   if (index >= 0 && index < ingredients.length) { event.preventDefault(); addIngredient(ingredients[index].name); }
   else if (event.code === 'Space') { event.preventDefault(); stationAction(); }

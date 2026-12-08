@@ -34,3 +34,33 @@
 .vessel.iced-coffee.iced .drink-liquid{height:78%}
 .vessel.iced-coffee .vessel-label{color:#f9eedc;text-shadow:0 1px 2px #513121}
 .recipe-category{margin:10px 0 2px;color:#795347;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* Order tag printer and the sticker on the cup. */
+.label-station{margin:13px 0 17px;padding:12px;border:1px solid #b9baa0;border-radius:10px;background:#edf0e5;color:#4b513f}
+.label-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.label-head strong{font-size:.85rem}
+.label-head span{font-size:.57rem;letter-spacing:.1em;color:#7c896c;font-weight:850}
+.label-station p{margin:6px 0 9px;font-size:.72rem;line-height:1.35;color:#63715b}
+.print-btn{border:1px solid #6d845d;border-radius:6px;background:#627d59;color:#fff;padding:8px 12px;font-weight:850;font-size:.76rem}
+.print-btn:disabled{background:#cbd4c3;color:#687962;cursor:not-allowed}
+.ticket-tray:not(:empty){margin-top:9px}
+.printed-ticket{display:flex;flex-direction:column;gap:3px;width:min(240px,100%);padding:10px 12px;border:1px dashed #9d8574;border-radius:3px;background:repeating-linear-gradient(90deg,#fffdf7 0 15px,#faf6ed 15px 16px);box-shadow:1px 3px 7px #56483d30;color:#42352d;text-align:left;cursor:grab;transform:rotate(-1deg)}
+.printed-ticket:active{cursor:grabbing}
+.printed-ticket:disabled{opacity:.55;cursor:not-allowed}
+.ticket-kicker{font-size:.57rem;letter-spacing:.08em;font-weight:900;color:#806354}
+.printed-ticket strong{font-size:.98rem}
+.printed-ticket span:not(.ticket-kicker){font-size:.75rem}
+.printed-ticket small{border-top:1px dashed #b8a394;padding-top:4px;color:#647d5c;font-size:.61rem;font-weight:900;letter-spacing:.07em}
+.label-done{display:inline-block;padding:7px 10px;border-radius:6px;background:#d6e5cf;color:#365b39;font-size:.75rem;font-weight:850}
+.cup-sticker{display:none;position:absolute;z-index:5;top:42%;left:7px;right:7px;min-height:39px;padding:3px 4px;border-radius:3px;background:#fff9e9;color:#41332d;box-shadow:0 2px 5px #271d1a66;text-align:left;line-height:1.05;transform:rotate(-3deg)}
+.vessel.labeled .cup-sticker{display:block}
+.vessel.labeled .vessel-label{display:none}
+.cup-sticker span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sticker-name{font-size:.58rem;font-weight:900}
+.sticker-size{font-size:.48rem;font-weight:900;color:#667852;margin:2px 0}
+.cup-sticker .sticker-drink{font-size:.42rem;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vessel.small .cup-sticker{top:39%;left:4px;right:4px;padding:2px 3px}
+.vessel.espresso.small .cup-sticker{top:35%}
+.vessel.small .sticker-name{font-size:.5rem}
+.vessel.small .sticker-size,.vessel.small .sticker-drink{font-size:.38rem}
+.vessel.failed .cup-sticker{filter:grayscale(1)}
