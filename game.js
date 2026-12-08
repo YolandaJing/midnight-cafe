@@ -126,16 +126,55 @@ function renderTicket() {
   const ready = isActive() && Boolean(order?.askedSize);
   $('#printBtn').disabled = !ready || Boolean(game.label);
   $('#labelHint').textContent = !order || !order.askedSize ? 'Ask the customer for their drink and size first.' : !game.label ? 'Print a tag with the customer, drink, and size.' : game.label.attached ? 'Tag attached to the cup. Make the drink.' : !game.cupSize ? 'Printed! Choose the requested cup, then stick on the tag.' : 'Drag the printed tag onto the cup, or click the tag to stick it on.';
-  $('#ticketTray').innerHTML = game.label ? game.label.attached ? '<span class="label-done">✓ Tag on cup</span>' : `<button id="printedTicket" class="printed-ticket" draggable="${isActive()}" ${isActive() ? '' : 'disabled'} aria-label="Drag or click to stick ${game.label.name}'s order tag onto the cup"><span class="ticket-kicker">MIDNIGHT CAFÉ · ORDER TAG</span><strong>${game.label.name}</strong><span>${game.label.size} · ${game.label.drink}</span><small>DRAG TO CUP ↗</small></button>` : '';
-  $('#printedTicket')?.addEventListener('dragstart', event => {
-    if (!isActive()) { event.preventDefault(); return; }
-    event.dataTransfer.setData('text/plain', `ticket:${game.label.orderId}`);
-    event.dataTransfer.setData('application/x-midnight-ticket', String(game.label.orderId));
-    event.dataTransfer.effectAllowed = 'move';
-    $('#dropZone').classList.add('drag-ready');
+  $('#ticketTray').innerHTML = game.label ? game.label.attached ? '<span class="label-done">✓ Tag on cup</span>' : `<button id="printedTicket" class="printed-ticket" ${isActive() ? '' : 'disabled'} aria-label="Drag or click to stick ${game.label.name}'s order tag onto the cup"><span class="ticket-kicker">MIDNIGHT CAFÉ · ORDER TAG</span><strong>${game.label.name}</strong><span>${game.label.size} · ${game.label.drink}</span><small>DRAG TO CUP ↗</small></button>` : '';
+  const ticket = $('#printedTicket');
+  if (!ticket) return;
+  let drag = null;
+  let suppressClick = false;
+  const zone = $('#dropZone');
+  const overCup = (x, y) => zone.contains(document.elementFromPoint(x, y));
+  const cleanup = () => {
+    drag?.ghost?.remove();
+    drag = null;
+    ticket.classList.remove('dragging');
+    zone.classList.remove('drag-ready', 'drag-over');
+  };
+  ticket.addEventListener('pointerdown', event => {
+    if (!isActive() || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    event.preventDefault();
+    ticket.setPointerCapture(event.pointerId);
+    drag = { x: event.clientX, y: event.clientY, moved: false, ghost: null };
   });
-  $('#printedTicket')?.addEventListener('dragend', () => $('#dropZone').classList.remove('drag-ready', 'drag-over'));
-  $('#printedTicket')?.addEventListener('click', attachLabel);
+  ticket.addEventListener('pointermove', event => {
+    if (!drag || !isActive()) return;
+    if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      drag.ghost = ticket.cloneNode(true);
+      drag.ghost.removeAttribute('id');
+      drag.ghost.classList.add('ticket-ghost');
+      drag.ghost.style.width = `${ticket.getBoundingClientRect().width}px`;
+      document.body.append(drag.ghost);
+      ticket.classList.add('dragging');
+      zone.classList.add('drag-ready');
+    }
+    drag.ghost.style.left = `${event.clientX + 14}px`;
+    drag.ghost.style.top = `${event.clientY + 14}px`;
+    zone.classList.toggle('drag-over', overCup(event.clientX, event.clientY));
+  });
+  ticket.addEventListener('pointerup', event => {
+    if (!drag) return;
+    const shouldAttach = drag.moved && overCup(event.clientX, event.clientY);
+    suppressClick = drag.moved;
+    setTimeout(() => { suppressClick = false; }, 0);
+    cleanup();
+    if (shouldAttach) attachLabel();
+  });
+  ticket.addEventListener('pointercancel', cleanup);
+  ticket.addEventListener('click', () => {
+    if (suppressClick) { suppressClick = false; return; }
+    attachLabel();
+  });
 }
 
 function printLabel() {

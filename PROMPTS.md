@@ -48,7 +48,7 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 > Draft to cop doesn't work, but the click the tag to stick it on does work. Can you fix that problem?
 
-**Result:** Corrected the tag's drag operation so the cup accepts it as a move, while ingredient drops remain copies. The tag now carries its order ID through the drag and still attaches to the correct customer's cup. Published as the next GitHub version.
+**Result:** The initial native drag correction did not attach the tag in the live browser. Replaced the tag interaction with a pointer drag that follows the mouse or finger and checks the cup when released. Clicking the tag remains available. Published the correction as another GitHub version.
 
 ## Assignment instructions supplied by the student
 
