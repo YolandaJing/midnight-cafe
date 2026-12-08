@@ -44,6 +44,12 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 **Result:** After learning the order, the player prints an in-game tag listing the customer's name, cup size, and drink. The printed tag can be dragged onto the matching cup, where it appears as a sticker. A tag is required before preparation and serving, and discarded cups need a fresh one. Published as the next GitHub version.
 
+## Fix dragging the order tag — prompt 7
+
+> Draft to cop doesn't work, but the click the tag to stick it on does work. Can you fix that problem?
+
+**Result:** Corrected the tag's drag operation so the cup accepts it as a move, while ingredient drops remain copies. The tag now carries its order ID through the drag and still attaches to the correct customer's cup. Published as the next GitHub version.
+
 ## Assignment instructions supplied by the student
 
 The professor asked for a project folder and Git repository, an initial website prompt and commit, a GitHub push, at least nine rounds of a new prompt followed by commit and push (and at least ten prompts beyond any in-class start), a final Markdown project description, a shareable hosted URL, and an email with the URL, GitHub repository, and all prompts.

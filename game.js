@@ -130,6 +130,7 @@ function renderTicket() {
   $('#printedTicket')?.addEventListener('dragstart', event => {
     if (!isActive()) { event.preventDefault(); return; }
     event.dataTransfer.setData('text/plain', `ticket:${game.label.orderId}`);
+    event.dataTransfer.setData('application/x-midnight-ticket', String(game.label.orderId));
     event.dataTransfer.effectAllowed = 'move';
     $('#dropZone').classList.add('drag-ready');
   });
@@ -390,7 +391,7 @@ function renderIngredients() {
 $('#dropZone').addEventListener('dragover', event => {
   if (!isActive()) return;
   event.preventDefault();
-  event.dataTransfer.dropEffect = 'copy';
+  event.dataTransfer.dropEffect = Array.from(event.dataTransfer.types).includes('application/x-midnight-ticket') ? 'move' : 'copy';
   $('#dropZone').classList.add('drag-over');
 });
 $('#dropZone').addEventListener('dragleave', event => {
@@ -400,6 +401,8 @@ $('#dropZone').addEventListener('drop', event => {
   event.preventDefault();
   $('#dropZone').classList.remove('drag-over', 'drag-ready');
   if (!isActive()) return;
+  const ticketId = event.dataTransfer.getData('application/x-midnight-ticket');
+  if (ticketId && ticketId === String(game.label?.orderId)) { attachLabel(); return; }
   const name = event.dataTransfer.getData('text/plain');
   if (name === `ticket:${game.label?.orderId}`) attachLabel();
   else if (ingredients.some(item => item.name === name)) addIngredient(name);
