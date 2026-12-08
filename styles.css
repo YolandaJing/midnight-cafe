@@ -85,3 +85,18 @@
 .vessel.small .sticker-name{font-size:.5rem}
 .vessel.small .sticker-size,.vessel.small .sticker-drink{font-size:.38rem}
 .vessel.failed .cup-sticker{filter:grayscale(1)}
+
+/* Takeaway orders use a lidded paper cup or a clear lidded cup for iced drinks. */
+.vessel.takeaway{width:105px;height:132px;margin-top:10px;border:4px solid #b47569;border-top:6px solid #9c6259;border-radius:13px 13px 22px 22px;background:linear-gradient(98deg,#b87d6e,#dcaa91 32%,#c98f7b 70%,#9d625b);box-shadow:inset -9px 0 15px #633d3970,8px 13px 11px #0c0a0a7a}
+.vessel.takeaway.small{width:88px;height:106px;margin-top:30px}
+.vessel.takeaway.large{width:114px;height:149px;margin-top:0}
+.vessel.takeaway:before{display:none}
+.vessel.takeaway:after{left:-9px;right:-9px;top:-17px;height:19px;border:3px solid #4c403d;border-radius:55% 55% 25% 25%;background:linear-gradient(#73615a,#3f3431);box-shadow:0 3px 3px #3327238a;z-index:6}
+.vessel.takeaway .vessel-label{color:#fff1e7;text-shadow:0 1px 2px #58362e;top:42%}
+.vessel.takeaway:not(.tea):not(.iced-coffee) .drink-liquid{opacity:.14}
+.vessel.takeaway.tea,.vessel.takeaway.iced-coffee{border-color:#d3cbbbad;border-top-color:#e3dcc9c9;background:linear-gradient(100deg,#f6efe366,#fffbeb82 38%,#d3c8b46b 78%,#eee5d45c);box-shadow:inset -8px 0 13px #8c786663,8px 13px 11px #0c0a0a7a}
+.vessel.takeaway.tea:after,.vessel.takeaway.iced-coffee:after{border-color:#e5ddc9;background:linear-gradient(#f8f2e3,#d6cbb7);border-radius:50% 50% 28% 28%}
+.vessel.takeaway.tea:before,.vessel.takeaway.iced-coffee:before{display:block;position:absolute;left:70%;right:auto;top:-43px;width:6px;height:34px;border:0;border-radius:3px;background:linear-gradient(90deg,#e6c7b7,#fff6e4,#bd907d);box-shadow:1px 1px 2px #4e353758;transform:rotate(8deg);z-index:5}
+.vessel.takeaway.tea .vessel-label,.vessel.takeaway.iced-coffee .vessel-label{color:#6a4a38;text-shadow:0 1px 2px #fff9ec}
+.vessel.takeaway .cup-sticker{top:42%}
+.vessel.takeaway.small .cup-sticker{top:39%}

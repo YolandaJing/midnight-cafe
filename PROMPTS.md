@@ -56,6 +56,12 @@ This file records the student's actual prompts for the Midnight Café project. T
 
 **Result:** Moved the order tag printer above the customer cup choice. It now looks like a compact counter printer with a status display, illuminated ready light, print button, paper slot, and tag feeding out below. The prompts and instructions follow the print, choose cup, attach tag sequence. Published as the next GitHub version.
 
+## For here or takeaway — prompt 9
+
+> Now I want you to add an additional thing. It's that the cup can be takeaway cup. So I would ask do they want to like drink it in the store or like take away? Then if it's takeaway, it should be in a different cup format that makes sense. And everything else should be the same
+
+**Result:** Added a third customer question for in-store or takeaway service. The tag includes the service choice. The chosen size becomes a lidded paper cup for hot takeaway drinks or a clear lidded cup with a straw for iced takeaway drinks; in-store cups remain as before. The recipe and serving flow are the same. Published as the next GitHub version.
+
 ## Assignment instructions supplied by the student
 
 The professor asked for a project folder and Git repository, an initial website prompt and commit, a GitHub push, at least nine rounds of a new prompt followed by commit and push (and at least ten prompts beyond any in-class start), a final Markdown project description, a shareable hosted URL, and an email with the URL, GitHub repository, and all prompts.
