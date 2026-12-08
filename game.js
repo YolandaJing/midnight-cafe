@@ -185,7 +185,7 @@ function printLabel() {
   game.label = { orderId: order.id, name: order.name, size: order.size, drink: recipes[order.recipe].name, attached: false };
   feedback(`Printed ${order.name}'s ${order.size.toLowerCase()} ${game.label.drink} tag. Choose the matching cup and stick it on.`);
   tone(610, .08);
-  renderTicket(); renderCup();
+  renderConversation(); renderTicket(); renderCup();
 }
 
 function attachLabel() {
